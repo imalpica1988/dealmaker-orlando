@@ -29,6 +29,7 @@
   a{color:var(--ember-2)} a:hover{color:var(--sun)}
   .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
   .skip{position:absolute;left:-9999px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .skip:focus{left:16px;top:16px;z-index:50;background:var(--ember);color:#fff;padding:12px 20px;border-radius:999px}
   :focus-visible{outline:2px solid var(--ember-2);outline-offset:3px}
 
@@ -80,9 +81,21 @@
   .s-live{color:var(--money);border-color:rgba(34,196,147,.4)}
   .s-assigned{color:var(--ash-2);border-color:var(--line)}
   .ago{font-size:12px;color:var(--ash-2)}
+  .clock{font-family:var(--d);font-weight:600;font-size:11px;letter-spacing:.06em;color:var(--ash);border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
+  .clock.soon{color:var(--sun);border-color:rgba(249,194,27,.45)}
   .county{display:flex;align-items:center;gap:9px;font-family:var(--d);font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0}
   .county .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
   .card h3{font-family:var(--d);font-weight:700;font-size:24px;line-height:1.2;margin:10px 0 0;letter-spacing:-.01em}
+  .spread{margin:18px 24px 0;border:1px solid rgba(34,196,147,.3);background:rgba(34,196,147,.07);border-radius:16px;padding:14px 18px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .spread .k{font-family:var(--d);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+  .spread .v{font-family:var(--d);font-weight:800;font-size:28px;color:var(--money);letter-spacing:-.02em;line-height:1}
+  .spread.thin{border-color:var(--line);background:transparent}
+  .spread.thin .v{color:var(--ash)}
+  .verified{padding:16px 24px 0;display:flex;align-items:center;gap:8px;font-family:var(--d);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--money)}
+  .search{flex:1 1 220px;min-width:0;background:rgba(10,10,11,.35);border:1px solid var(--line);color:var(--bone);font-family:var(--b);font-size:15px;padding:0 18px;border-radius:999px;min-height:44px}
+  .search:focus{border-color:var(--ember-2)}
+  .sortsel{background:rgba(10,10,11,.35);border:1px solid var(--line);color:var(--bone);font-family:var(--d);font-weight:500;font-size:14px;padding:0 16px;border-radius:999px;min-height:44px}
+  .sortsel:focus{border-color:var(--ember-2)}
   .figs{padding:20px 24px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .fk{font-family:var(--d);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash-2)}
   .fv{font-family:var(--d);font-weight:700;font-size:20px;margin-top:4px;letter-spacing:-.01em}
@@ -137,27 +150,36 @@
   <div class="wrap hero">
     <p class="kicker">Off-market only</p>
     <h1>The <em>deals board</em></h1>
-    <p class="lede">Contracts for assignment across the seven counties. Posted by investors, read by investors. Nothing on the MLS, nothing retail, no courses.</p>
+    <p class="lede">Contracts for assignment across the seven counties. Posted by investors, read by investors. Below market, or it does not go up.</p>
 
     <section class="rules" aria-label="Board rules">
       <div>
-        <h2>Every post is reviewed before it appears</h2>
-        <p>Nothing goes live automatically. If it is retail, a course, a service pitch or a daisy chain, it does not appear.</p>
+        <h2>Every post is reviewed, and every deal expires</h2>
+        <p>Nothing goes live automatically. If it is priced at retail, a course, a service pitch or a daisy chain, it does not appear. <strong style="color:var(--bone)">A deal runs for 10 days and then comes off the board</strong>, so what you are looking at is current.</p>
       </div>
       <div>
         <p class="lbl">What qualifies</p>
-        <ul><li>Under contract, assignable</li><li>Seller-direct, not listed</li><li>Inside the seven counties</li></ul>
+        <ul><li>Under contract, assignable</li><li>Priced below market</li><li>Inside the seven counties</li></ul>
       </div>
       <div>
         <p class="lbl">What does not</p>
-        <ul><li>MLS or agent listings</li><li>Deals you have not tied up</li><li>Lending, coaching, services</li></ul>
+        <ul><li>Retail deals at market price</li><li>Deals you have not tied up</li><li>Lending, coaching, services</li></ul>
       </div>
     </section>
 
-    <div class="toolbar">
-      <div class="chips" id="filters" role="group" aria-label="Filter by county"></div>
+    <div class="toolbar" style="gap:12px">
+      <label for="q" class="sr-only">Search by city or area</label>
+      <input id="q" class="search" type="search" placeholder="Search city, area or county…" autocomplete="off">
+      <label for="sort" class="sr-only">Sort deals</label>
+      <select id="sort" class="sortsel">
+        <option value="new">Newest first</option>
+        <option value="spread">Biggest spread</option>
+        <option value="ask">Lowest asking</option>
+        <option value="ending">Ending soonest</option>
+      </select>
       <a class="btn btn-go btn-sm" href="deals-submit.html">Post a deal</a>
     </div>
+    <div class="chips" id="filters" role="group" aria-label="Filter by county" style="margin-top:14px"></div>
 
     <p class="count" id="count" aria-live="polite">Loading the board…</p>
   </div>
@@ -204,6 +226,16 @@
   var FORM_ENDPOINT = "";
   /* ───────────────────────────────────────────────────────────────── */
 
+  /* A deal runs for 10 days from the date it was posted, then drops off the board. */
+  var DEAL_DAYS = 10;
+  function daysLive(iso){
+    var d = new Date(iso + "T12:00:00");
+    if (isNaN(d)) return 0;
+    return Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+  function daysLeft(iso){ return DEAL_DAYS - daysLive(iso); }
+  function expired(d){ return daysLeft(d.posted) <= 0; }
+
   /* County colours, taken from the main site's seven-county palette. */
   var COUNTY = {
     "Seminole":"#F9C21B", "Orange":"#F5921E", "Osceola":"#F13E00",
@@ -211,11 +243,23 @@
   };
   function colour(c){ return COUNTY[c] || "#A6A6AF"; }
 
+  /* Spread, taken at the LOW end of the poster's ARV range so it is the
+     conservative number, never the flattering one. */
+  function spreadOf(d){
+    if (typeof d.arvLow !== "number" || typeof d.ask !== "number") return null;
+    return d.arvLow - d.ask - (typeof d.repairs === "number" ? d.repairs : 0);
+  }
+
   var board = document.getElementById("board");
   var countEl = document.getElementById("count");
   var filtersEl = document.getElementById("filters");
   var dlg = document.getElementById("gate");
-  var deals = [], county = "ALL";
+  var deals = [], county = "ALL", term = "", sortBy = "new";
+
+  var qEl = document.getElementById("q");
+  var sortEl = document.getElementById("sort");
+  qEl.addEventListener("input", function(){ term = qEl.value.trim().toLowerCase(); render(); });
+  sortEl.addEventListener("change", function(){ sortBy = sortEl.value; render(); });
 
   var usd = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
   function money(n){ return typeof n === "number" ? usd.format(n) : "—"; }
@@ -234,11 +278,17 @@
 
   function card(d){
     var gone = d.status === "assigned";
+    var sp = spreadOf(d);
+    var left = daysLeft(d.posted);
+    var clock = gone ? ''
+      : '<span class="clock' + (left <= 3 ? ' soon' : '') + '">' +
+        (left === 1 ? 'Last day' : left + ' days left') + '</span>';
     var el = document.createElement("article");
     el.className = "card";
     el.innerHTML =
       '<div class="card-top">' +
         '<span class="status ' + (gone ? "s-assigned" : "s-live") + '">' + (gone ? "Assigned" : "Live") + '</span>' +
+        clock +
         '<span class="ago">' + esc(ago(d.posted)) + '</span>' +
       '</div>' +
       '<div style="padding:16px 24px 0">' +
@@ -248,6 +298,11 @@
         '</p>' +
         '<h3>' + esc(d.title) + '</h3>' +
       '</div>' +
+      (sp === null ? ''
+        : '<div class="spread' + (sp > 0 ? '' : ' thin') + '">' +
+            '<span class="k">Est. spread</span>' +
+            '<span class="v">' + (sp > 0 ? money(sp) : '&mdash;') + '</span>' +
+          '</div>') +
       '<div class="figs">' +
         '<div><div class="fk">Asking</div><div class="fv">' + money(d.ask) + '</div></div>' +
         '<div><div class="fk">ARV range</div><div class="fv money">' + short(d.arvLow) + '&ndash;' + short(d.arvHigh) + '</div></div>' +
@@ -256,6 +311,11 @@
       '</div>' +
       '<p class="note">' + esc(d.note) + '</p>' +
       '<p class="tag">Assignment of contract</p>' +
+      (d.contractOnFile
+        ? '<p class="verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" ' +
+          'stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5"></path></svg>' +
+          'Contract on file</p>'
+        : '') +
       '<div class="spacer"></div><div class="card-cta"></div>';
 
     var b = document.createElement("button");
@@ -272,19 +332,31 @@
   }
 
   function render(){
-    var list = county === "ALL" ? deals : deals.filter(function(d){ return d.county === county; });
+    var list = deals.slice();
+    if (county !== "ALL") list = list.filter(function(d){ return d.county === county; });
+    if (term) list = list.filter(function(d){
+      return ((d.area || "") + " " + (d.county || "") + " " + (d.title || "")).toLowerCase().indexOf(term) > -1;
+    });
+    list.sort(function(a, b){
+      if (sortBy === "spread") return (spreadOf(b) || 0) - (spreadOf(a) || 0);
+      if (sortBy === "ask") return (a.ask || 0) - (b.ask || 0);
+      if (sortBy === "ending") return daysLeft(a.posted) - daysLeft(b.posted);
+      return String(b.posted).localeCompare(String(a.posted));
+    });
     board.innerHTML = "";
     if (!list.length){
       var p = document.createElement("div");
       p.className = "empty";
-      p.innerHTML = deals.length
-        ? 'Nothing live in ' + esc(county) + ' right now. Try another county, or ' +
-          '<a href="deals-submit.html">post one</a>.'
-        : '<strong class="empty-h">The board is open</strong>' +
+      p.innerHTML = !deals.length
+        ? '<strong class="empty-h">The board is open</strong>' +
           '<span class="empty-p">First deals go up as they come in. If you are assigning a contract ' +
           'anywhere in the seven counties, put it in front of the room. Free, and about four ' +
           'minutes.</span>' +
-          '<a class="btn btn-go empty-cta" href="deals-submit.html">Post a deal</a>';
+          '<a class="btn btn-go empty-cta" href="deals-submit.html">Post a deal</a>'
+        : term
+          ? 'Nothing matches &ldquo;' + esc(term) + '&rdquo;. Try a different city, or clear the search.'
+          : 'Nothing live in ' + esc(county) + ' right now. Try another county, or ' +
+            '<a href="deals-submit.html">post one</a>.';
       board.appendChild(p);
     } else list.forEach(function(d){ board.appendChild(card(d)); });
 
@@ -361,7 +433,9 @@
   fetch("deals.json", { cache:"no-store" })
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(data){
-      deals = Array.isArray(data) ? data.filter(function(d){ return d.status !== "pending"; }) : [];
+      deals = Array.isArray(data)
+        ? data.filter(function(d){ return d.status !== "pending" && !expired(d); })
+        : [];
       deals.sort(function(a,b){ return String(b.posted).localeCompare(String(a.posted)); });
       buildFilters(); render();
     })

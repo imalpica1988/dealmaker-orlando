@@ -45,6 +45,8 @@
   h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lede{font-size:clamp(16px,2vw,18px);line-height:1.7;color:var(--ash);margin:18px 0 0;max-width:600px}
 
+  .notice{font-size:15.5px;line-height:1.7;color:var(--bone);background:#160D09;border:1px solid rgba(241,62,0,.45);border-radius:18px;padding:18px 22px;margin:22px 0 0;max-width:620px}
+  .notice strong{color:var(--ember-2)}
   .cols{display:flex;flex-wrap:wrap;gap:30px;margin-top:clamp(28px,4vw,40px);padding-bottom:80px}
   .main{flex:999 1 580px;min-width:0}
   .rail{flex:1 1 310px;min-width:0}
@@ -99,6 +101,7 @@
     <p class="kicker">Submission</p>
     <h1>Post a <em>deal</em></h1>
     <p class="lede">Free to post. Every post is reviewed before it appears, usually the same day. You keep the assignment fee; we take nothing.</p>
+    <p class="notice"><strong>Your deal runs for 10 days.</strong> On day 10 it comes off the board automatically, whether or not it has sold. Still available after that? Post it again and it goes back up with a fresh 10 days.</p>
   </div>
 
   <div class="cols">
@@ -160,8 +163,9 @@
           <div class="checks">
             <div class="check"><input id="c1" name="attest_contract" type="checkbox" required value="yes"><label for="c1">I hold a signed, assignable purchase contract on this property.</label></div>
             <div class="check"><input id="c2" name="attest_assignment" type="checkbox" required value="yes"><label for="c2">I am assigning my interest in that contract. I am not selling the property itself, and I am not acting as a real estate broker.</label></div>
-            <div class="check"><input id="c3" name="attest_offmarket" type="checkbox" required value="yes"><label for="c3">This property is not listed on the MLS and is not being marketed by an agent.</label></div>
+            <div class="check"><input id="c3" name="attest_offmarket" type="checkbox" required value="yes"><label for="c3">This is a below-market deal, not a retail listing at market price.</label></div>
             <div class="check"><input id="c4" name="attest_figures" type="checkbox" required value="yes"><label for="c4">Every figure above is my own good-faith estimate, and I accept that it publishes in my name.</label></div>
+            <div class="check"><input id="c5" name="attest_expiry" type="checkbox" required value="yes"><label for="c5">I understand this listing comes off the board after <strong>10 days</strong>, sold or not, and that I can repost it if it is still available.</label></div>
           </div>
           <div class="upload">
             <label for="s-file">Upload the executed contract (private, never published)</label>
@@ -180,15 +184,16 @@
         <div class="steps">
           <div class="step"><b>01</b><div><strong>You submit</strong><span>About four minutes with the contract to hand.</span></div></div>
           <div class="step"><b>02</b><div><strong>We review it</strong><span>Usually the same day. We check the contract matches the property and the numbers are sane.</span></div></div>
-          <div class="step"><b>03</b><div><strong>It goes live</strong><span>Area, beds, numbers and your notes. The address stays private.</span></div></div>
+          <div class="step"><b>03</b><div><strong>It goes live for 10 days</strong><span>Area, beds, numbers and your notes. The address stays private. The card shows a countdown.</span></div></div>
           <div class="step"><b>04</b><div><strong>Buyers request the address</strong><span>Each request reaches you with their name, email and how they buy.</span></div></div>
+          <div class="step"><b>05</b><div><strong>Day 10, it comes off</strong><span>Automatically, sold or not. Repost it for another 10 days if it is still available.</span></div></div>
         </div>
       </div>
 
       <div class="panel plain">
         <p class="lbl bad">Why posts get rejected</p>
         <ul>
-          <li>It is on the MLS</li>
+          <li>It is priced at retail, not below market</li>
           <li>No contract, just "I can get it"</li>
           <li>Someone else's deal, reposted</li>
           <li>A service, a course or a lender</li>
