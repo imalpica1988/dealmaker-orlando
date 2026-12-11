@@ -7,7 +7,7 @@
 <meta name="description" content="Off-market contracts for assignment across Seminole, Orange, Osceola, Polk, Lake, Brevard and Volusia. Posted by investors, reviewed before they appear.">
 <meta name="theme-color" content="#0A0A0B">
 <meta property="og:title" content="Off-market deals board — Dealmaker Orlando">
-<meta property="og:description" content="Off-market contracts for assignment across seven counties. Every post read by a human first.">
+<meta property="og:description" content="Off-market contracts for assignment across seven counties. Every post reviewed before it appears.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,7 +92,10 @@
   .spacer{flex-grow:1}
   .card-cta{padding:20px 24px 24px}
   .empty{border:1px dashed rgba(244,241,236,.22);border-radius:22px;padding:56px 28px;text-align:center;color:var(--ash);margin-top:18px;grid-column:1/-1;max-width:640px;margin-inline:auto;line-height:1.7}
-  .empty-h{display:block;font-family:var(--d);font-weight:700;font-size:23px;color:var(--bone);margin-bottom:12px;letter-spacing:-.01em}
+  .empty-h{display:block;font-family:var(--d);font-weight:700;font-size:clamp(24px,3.4vw,30px);color:var(--bone);margin-bottom:12px;letter-spacing:-.01em}
+  .empty-p{display:block;max-width:460px;margin-inline:auto}
+  .empty-cta{margin-top:28px;font-size:17px;min-height:58px;padding:0 36px}
+  .empty-cta:hover{color:#fff}
 
   footer.site{margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--line);padding-block:30px 80px;display:flex;flex-wrap:wrap;gap:30px}
   .fine{flex:1 1 440px;font-size:13.5px;line-height:1.75;color:var(--ash-2);margin:0}
@@ -138,7 +141,7 @@
 
     <section class="rules" aria-label="Board rules">
       <div>
-        <h2>Every post is read by a human first</h2>
+        <h2>Every post is reviewed before it appears</h2>
         <p>Nothing goes live automatically. If it is retail, a course, a service pitch or a daisy chain, it does not appear.</p>
       </div>
       <div>
@@ -153,7 +156,7 @@
 
     <div class="toolbar">
       <div class="chips" id="filters" role="group" aria-label="Filter by county"></div>
-      <a class="btn btn-line btn-sm" href="deals-submit.html">Post a deal</a>
+      <a class="btn btn-go btn-sm" href="deals-submit.html">Post a deal</a>
     </div>
 
     <p class="count" id="count" aria-live="polite">Loading the board…</p>
@@ -278,9 +281,10 @@
         ? 'Nothing live in ' + esc(county) + ' right now. Try another county, or ' +
           '<a href="deals-submit.html">post one</a>.'
         : '<strong class="empty-h">The board is open</strong>' +
-          'First deals go up as they come in. If you are assigning a contract anywhere in the seven ' +
-          'counties, <a href="deals-submit.html">post it</a> &mdash; it is free, it takes about four ' +
-          'minutes, and a human reads it the same day.';
+          '<span class="empty-p">First deals go up as they come in. If you are assigning a contract ' +
+          'anywhere in the seven counties, put it in front of the room. Free, and about four ' +
+          'minutes.</span>' +
+          '<a class="btn btn-go empty-cta" href="deals-submit.html">Post a deal</a>';
       board.appendChild(p);
     } else list.forEach(function(d){ board.appendChild(card(d)); });
 
