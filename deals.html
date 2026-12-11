@@ -91,7 +91,8 @@
   .tag{padding:18px 24px 0;font-family:var(--d);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
   .spacer{flex-grow:1}
   .card-cta{padding:20px 24px 24px}
-  .empty{border:1px dashed rgba(244,241,236,.22);border-radius:22px;padding:56px 24px;text-align:center;color:var(--ash);margin-top:18px}
+  .empty{border:1px dashed rgba(244,241,236,.22);border-radius:22px;padding:56px 28px;text-align:center;color:var(--ash);margin-top:18px;grid-column:1/-1;max-width:640px;margin-inline:auto;line-height:1.7}
+  .empty-h{display:block;font-family:var(--d);font-weight:700;font-size:23px;color:var(--bone);margin-bottom:12px;letter-spacing:-.01em}
 
   footer.site{margin-top:clamp(40px,6vw,64px);border-top:1px solid var(--line);padding-block:30px 80px;display:flex;flex-wrap:wrap;gap:30px}
   .fine{flex:1 1 440px;font-size:13.5px;line-height:1.75;color:var(--ash-2);margin:0}
@@ -271,15 +272,23 @@
     var list = county === "ALL" ? deals : deals.filter(function(d){ return d.county === county; });
     board.innerHTML = "";
     if (!list.length){
-      var p = document.createElement("p");
+      var p = document.createElement("div");
       p.className = "empty";
-      p.textContent = "Nothing live in that county right now. Try another, or post one.";
+      p.innerHTML = deals.length
+        ? 'Nothing live in ' + esc(county) + ' right now. Try another county, or ' +
+          '<a href="deals-submit.html">post one</a>.'
+        : '<strong class="empty-h">The board is open</strong>' +
+          'First deals go up as they come in. If you are assigning a contract anywhere in the seven ' +
+          'counties, <a href="deals-submit.html">post it</a> &mdash; it is free, it takes about four ' +
+          'minutes, and a human reads it the same day.';
       board.appendChild(p);
     } else list.forEach(function(d){ board.appendChild(card(d)); });
 
     var liveN = list.filter(function(d){ return d.status === "live"; }).length;
-    countEl.textContent = liveN + (liveN === 1 ? " live deal" : " live deals") +
-      (county === "ALL" ? "" : " in " + county) + " · " + list.length + " shown";
+    countEl.textContent = deals.length
+      ? liveN + (liveN === 1 ? " live deal" : " live deals") +
+        (county === "ALL" ? "" : " in " + county) + " · " + list.length + " shown"
+      : "No deals posted yet";
   }
 
   function buildFilters(){
