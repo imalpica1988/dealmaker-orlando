@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post a deal — Dealmaker Orlando</title>
+<meta name="description" content="Post an off-market contract for assignment to the Dealmaker Orlando deals board. Free. Every submission is reviewed before it appears.">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#0A0A0B; --ink-2:#121214; --ink-3:#1B1B1F;
+    --bone:#F4F1EC; --ash:#A6A6AF; --ash-2:#74747E;
+    --line:rgba(244,241,236,.13);
+    --ember:#F13E00; --ember-2:#FF5A1F; --sun:#F9C21B; --money:#22C493;
+    --grad:linear-gradient(90deg,#F9C21B 0%,#F5921E 22%,#F13E00 42%,#B9783A 58%,#12994A 76%,#0E8AD8 100%);
+    --gut:clamp(20px,5vw,56px); --max:1240px;
+    --b:'Inter',system-ui,sans-serif; --d:'Poppins',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--b);font-size:16px;line-height:1.6}
+  a{color:var(--ember-2)} a:hover{color:var(--sun)}
+  .wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
+  :focus-visible{outline:2px solid var(--ember-2);outline-offset:3px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:999px;font-family:var(--d);font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s}
+  .btn-go{background:var(--ember);color:#fff;box-shadow:0 14px 40px -14px rgba(241,62,0,.8)}
+  .btn-go:hover{background:var(--ember-2);color:#fff}
+  .btn-go[disabled]{background:var(--ink-3);color:var(--ash-2);box-shadow:none;cursor:default}
+  .btn-full{width:100%}
+
+  header.site{border-bottom:1px solid var(--line)}
+  .nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-block:18px}
+  .mark{font-family:var(--d);font-weight:800;font-size:19px;text-decoration:none;color:var(--bone);line-height:1.1}
+  .mark em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .back{font-family:var(--d);font-weight:500;font-size:15px;color:var(--ash);text-decoration:none}
+  .back:hover{color:var(--bone)}
+
+  .hero{padding-block:clamp(40px,7vw,64px) 0}
+  .kicker{font-family:var(--d);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-2);margin:0}
+  h1{font-family:var(--d);font-weight:800;font-size:clamp(40px,7vw,72px);line-height:1.03;margin:16px 0 0;letter-spacing:-.02em}
+  h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(16px,2vw,18px);line-height:1.7;color:var(--ash);margin:18px 0 0;max-width:600px}
+
+  .cols{display:flex;flex-wrap:wrap;gap:30px;margin-top:clamp(28px,4vw,40px);padding-bottom:80px}
+  .main{flex:999 1 580px;min-width:0}
+  .rail{flex:1 1 310px;min-width:0}
+
+  fieldset{border:1px solid var(--line);background:var(--ink-2);border-radius:22px;padding:28px 30px;margin:0 0 20px}
+  legend{padding:0 8px;margin-left:-8px}
+  .lg{display:flex;gap:14px;align-items:baseline}
+  .lg b{font-family:var(--d);font-weight:700;font-size:13px;color:var(--ember-2)}
+  .lg span{font-family:var(--d);font-weight:700;font-size:24px;letter-spacing:-.01em}
+  .hint{font-size:14.5px;line-height:1.65;color:var(--ash);margin:10px 0 0}
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+  .field label{display:block;font-family:var(--d);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash-2);margin-bottom:7px}
+  .field input,.field select,.field textarea{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--bone);font-family:var(--b);font-size:15px;padding:14px 16px;border-radius:14px;min-height:44px}
+  .field textarea{min-height:130px;line-height:1.65;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ember-2)}
+  .full{grid-column:1/-1}
+
+  fieldset.attest{border-color:rgba(241,62,0,.45);background:#160D09}
+  .checks{display:flex;flex-direction:column;gap:17px;margin-top:24px}
+  .check{display:flex;gap:14px;align-items:flex-start}
+  .check input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--ember);flex-shrink:0}
+  .check label{font-size:15px;line-height:1.65;color:var(--bone)}
+  .upload{margin-top:26px}
+  .upload label{display:block;font-family:var(--d);font-weight:500;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash-2);margin-bottom:7px}
+  .upload input{width:100%;background:var(--ink);border:1px dashed rgba(241,62,0,.45);color:var(--ash);font-family:var(--b);font-size:14px;padding:18px 16px;border-radius:14px}
+  .terms{font-size:13.5px;line-height:1.7;color:var(--ash-2);margin-top:16px}
+
+  .panel{border:1px solid var(--line);background:var(--ink-2);border-radius:22px;padding:26px 28px;margin-bottom:20px}
+  .panel.plain{background:transparent}
+  .lbl{font-family:var(--d);font-weight:600;font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--ash-2);margin:0}
+  .lbl.bad{color:var(--ember-2)}
+  .steps{display:flex;flex-direction:column;gap:21px;margin-top:22px}
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step b{font-family:var(--d);font-weight:700;font-size:13px;color:var(--ember-2);width:22px;flex-shrink:0;padding-top:2px}
+  .step strong{display:block;font-family:var(--d);font-weight:600;font-size:15px;color:var(--bone)}
+  .step span{display:block;font-size:13.5px;line-height:1.6;color:var(--ash);margin-top:4px}
+  .panel ul{margin:18px 0 0;padding-left:20px;font-size:14.5px;line-height:1.95;color:var(--ash)}
+  .ok{color:var(--money);font-size:16px;line-height:1.7;border:1px solid rgba(34,196,147,.4);border-radius:22px;padding:24px 26px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="mark" href="index.html">ORLANDO<br><em>DEALMAKER</em></a>
+    <a class="back" href="deals.html">&larr; Back to the board</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">Submission</p>
+    <h1>Post a <em>deal</em></h1>
+    <p class="lede">Free to post. A human reads every one before it appears, usually the same day. You keep the assignment fee; we take nothing.</p>
+  </div>
+
+  <div class="cols">
+    <div class="main">
+      <!-- SET action= to your Formspree endpoint. Netlify: add netlify + netlify-honeypot attrs instead. -->
+      <form id="deal-form" method="POST" action="" enctype="multipart/form-data">
+
+        <fieldset>
+          <legend class="lg"><b>01</b> <span>The property</span></legend>
+          <p class="hint">The address stays private. Only the area shows on the public board.</p>
+          <div class="fields">
+            <div class="field full"><label for="p-addr">Full address (private)</label><input id="p-addr" name="address_private" type="text" required placeholder="123 Example St, Orlando FL 32808"></div>
+            <div class="field"><label for="p-county">County</label>
+              <select id="p-county" name="county" required>
+                <option value="">Choose…</option>
+                <option>Seminole</option><option>Orange</option><option>Osceola</option>
+                <option>Polk</option><option>Lake</option><option>Brevard</option><option>Volusia</option>
+              </select>
+            </div>
+            <div class="field"><label for="p-area">Area shown publicly</label><input id="p-area" name="area" type="text" required placeholder="Pine Hills"></div>
+            <div class="field"><label for="p-beds">Beds / baths</label><input id="p-beds" name="beds" type="text" required placeholder="3 / 2"></div>
+            <div class="field"><label for="p-sf">Living area</label><input id="p-sf" name="sqft" type="text" placeholder="1,480 sf"></div>
+            <div class="field"><label for="p-year">Year built</label><input id="p-year" name="year" type="text" placeholder="1978"></div>
+            <div class="field"><label for="p-occ">Occupancy</label>
+              <select id="p-occ" name="occupancy">
+                <option>Vacant</option><option>Tenant, month to month</option>
+                <option>Tenant, on a lease</option><option>Owner occupied</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="lg"><b>02</b> <span>The numbers</span></legend>
+          <p class="hint">Your own estimates. They publish as estimates, attributed to you.</p>
+          <div class="fields">
+            <div class="field"><label for="n-ask">Asking (fee included)</label><input id="n-ask" name="ask" type="text" required placeholder="$218,000"></div>
+            <div class="field"><label for="n-arv">ARV range</label><input id="n-arv" name="arv" type="text" required placeholder="$310,000 – $325,000"></div>
+            <div class="field"><label for="n-rep">Estimated repairs</label><input id="n-rep" name="repairs" type="text" required placeholder="$55,000"></div>
+            <div class="field"><label for="n-close">Close by</label><input id="n-close" name="close_by" type="text" placeholder="30 days, flexible"></div>
+            <div class="field full"><label for="n-note">What a buyer should know</label><textarea id="n-note" name="note" required placeholder="Condition, tenants, roof and HVAC age, why the seller is selling, anything that will come up anyway."></textarea></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="lg"><b>03</b> <span>You</span></legend>
+          <p class="hint">Buyers reach you directly. We pass your details on when someone requests the address.</p>
+          <div class="fields">
+            <div class="field"><label for="y-name">Name</label><input id="y-name" name="your_name" type="text" required autocomplete="name"></div>
+            <div class="field"><label for="y-email">Email</label><input id="y-email" name="your_email" type="email" required autocomplete="email"></div>
+            <div class="field"><label for="y-phone">Phone</label><input id="y-phone" name="your_phone" type="tel" required autocomplete="tel"></div>
+            <div class="field"><label for="y-co">Company (optional)</label><input id="y-co" name="company" type="text"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="attest">
+          <legend class="lg"><b>04</b> <span>The contract</span></legend>
+          <p class="hint" style="color:var(--bone)">This is the part that keeps the board legal. Nothing publishes without it.</p>
+          <div class="checks">
+            <div class="check"><input id="c1" name="attest_contract" type="checkbox" required value="yes"><label for="c1">I hold a signed, assignable purchase contract on this property.</label></div>
+            <div class="check"><input id="c2" name="attest_assignment" type="checkbox" required value="yes"><label for="c2">I am assigning my interest in that contract. I am not selling the property itself, and I am not acting as a real estate broker.</label></div>
+            <div class="check"><input id="c3" name="attest_offmarket" type="checkbox" required value="yes"><label for="c3">This property is not listed on the MLS and is not being marketed by an agent.</label></div>
+            <div class="check"><input id="c4" name="attest_figures" type="checkbox" required value="yes"><label for="c4">Every figure above is my own good-faith estimate, and I accept that it publishes in my name.</label></div>
+          </div>
+          <div class="upload">
+            <label for="s-file">Upload the executed contract (private, never published)</label>
+            <input id="s-file" name="contract" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
+          </div>
+          <div style="margin-top:26px"><button class="btn btn-go btn-full" type="submit" id="go">Submit for review</button></div>
+          <p class="terms">By submitting you agree to the board terms. Dealmaker Orlando is not a broker, is not a party to your transaction, and gives no legal, tax or investment advice.</p>
+        </fieldset>
+      </form>
+      <div id="done" hidden class="ok">Got it. We will read it today and email you either way. If it is approved it goes on the board with your name on it.</div>
+    </div>
+
+    <aside class="rail">
+      <div class="panel">
+        <p class="lbl">What happens next</p>
+        <div class="steps">
+          <div class="step"><b>01</b><div><strong>You submit</strong><span>About four minutes with the contract to hand.</span></div></div>
+          <div class="step"><b>02</b><div><strong>A human reads it</strong><span>Usually the same day. We check the contract matches the property and the numbers are sane.</span></div></div>
+          <div class="step"><b>03</b><div><strong>It goes live</strong><span>Area, beds, numbers and your notes. The address stays private.</span></div></div>
+          <div class="step"><b>04</b><div><strong>Buyers request the address</strong><span>Each request reaches you with their name, email and how they buy.</span></div></div>
+        </div>
+      </div>
+
+      <div class="panel plain">
+        <p class="lbl bad">Why posts get rejected</p>
+        <ul>
+          <li>It is on the MLS</li>
+          <li>No contract, just "I can get it"</li>
+          <li>Someone else's deal, reposted</li>
+          <li>A service, a course or a lender</li>
+          <li>Outside the seven counties</li>
+          <li>Numbers that cannot be real</li>
+        </ul>
+      </div>
+
+      <div class="panel plain">
+        <p class="lbl">Coverage</p>
+        <p style="font-size:15px;line-height:1.95;color:var(--bone);margin:14px 0 0">Seminole &middot; Orange &middot; Osceola &middot; Polk &middot; Lake &middot; Brevard &middot; Volusia</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var form = document.getElementById("deal-form");
+  var go = document.getElementById("go");
+  var done = document.getElementById("done");
+  form.addEventListener("submit", function(e){
+    if (!form.getAttribute("action")){
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      form.hidden = true; done.hidden = false;
+      done.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    go.disabled = true; go.textContent = "Sending…";
+  });
+})();
+</script>
+</body>
+</html>
