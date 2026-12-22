@@ -76,7 +76,7 @@ h3{font-family:var(--d);font-weight:600;font-size:clamp(20px,1.9vw,24px);line-he
 @media (max-width:960px){
   .nav-toggle{display:block}
   .nav .btn{display:none}
-  .nav-links{position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;background:rgba(10,10,11,.97);border-bottom:1px solid var(--line);padding:8px var(--gut) 20px;display:none}
+  .nav-links{position:absolute;top:calc(76px + var(--pb));left:0;right:0;flex-direction:column;gap:0;background:rgba(10,10,11,.97);border-bottom:1px solid var(--line);padding:8px var(--gut) 20px;display:none}
   .nav-links.open{display:flex}
   .nav-links a{padding:14px 0;font-size:18px;color:var(--bone);border-bottom:1px solid var(--line)}
 }
@@ -86,7 +86,7 @@ h3{font-family:var(--d);font-weight:600;font-size:clamp(20px,1.9vw,24px);line-he
 #scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(90deg,rgba(10,10,11,.96) 0%,rgba(10,10,11,.86) 36%,rgba(10,10,11,0) 60%),linear-gradient(0deg,var(--ink) 0%,rgba(10,10,11,0) 26%)}
-.hero-in{padding-top:120px;padding-bottom:clamp(28px,4vw,48px);width:100%}
+.hero-in{padding-top:calc(120px + var(--pb));padding-bottom:clamp(28px,4vw,48px);width:100%}
 .hero h1{font-family:var(--d);font-weight:800;font-size:clamp(62px,9.4vw,150px);line-height:.9;letter-spacing:-.045em;padding-bottom:.08em;
   display:inline-block}
 .hero h1 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
@@ -104,7 +104,7 @@ h3{font-family:var(--d);font-weight:600;font-size:clamp(20px,1.9vw,24px);line-he
 .facts dd{font-family:var(--d);font-weight:600;font-size:clamp(15px,1.25vw,18px);line-height:1.35}
 .facts .count{justify-self:end;text-align:right}
 .facts .count dd{color:var(--sun)}
-.counties{position:absolute;right:var(--gut);top:104px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;z-index:2;opacity:0;animation:fade 1s 2.4s forwards}
+.counties{position:absolute;right:var(--gut);top:calc(104px + var(--pb));display:flex;flex-direction:column;align-items:flex-end;gap:2px;z-index:2;opacity:0;animation:fade 1s 2.4s forwards}
 .counties span{font-size:13px;color:var(--ash-2);margin-bottom:6px}
 .counties button{background:none;border:0;color:var(--ash);font-family:var(--d);font-weight:500;font-size:14px;padding:3px 0;cursor:pointer;display:flex;align-items:center;gap:9px;transition:color .2s}
 .counties button::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
@@ -112,7 +112,7 @@ h3{font-family:var(--d);font-weight:600;font-size:clamp(20px,1.9vw,24px);line-he
 @media (max-width:860px){
   .hero{min-height:0;display:block}
   .hero::before{background:linear-gradient(180deg,rgba(10,10,11,.97) 0,rgba(10,10,11,.92) calc(var(--gt,520px) - 70px),rgba(10,10,11,0) calc(var(--gt,520px) + 50px)),linear-gradient(0deg,var(--ink) 0,rgba(10,10,11,.85) 170px,rgba(10,10,11,0) 260px)}
-  .hero-in{padding-top:108px;padding-bottom:26px}
+  .hero-in{padding-top:calc(108px + var(--pb));padding-bottom:26px}
   .hero-cta .btn{flex:1 1 auto}
   .scene-gap{display:block;height:44vh;height:44svh}
   .facts{grid-template-columns:1fr 1fr;gap:18px 20px;margin-top:0}
@@ -124,7 +124,7 @@ h3{font-family:var(--d);font-weight:600;font-size:clamp(20px,1.9vw,24px);line-he
 
 /* launch night */
 .launch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start;margin-top:clamp(40px,6vw,80px)}
-.ticket-col{position:sticky;top:110px}
+.ticket-col{position:sticky;top:calc(110px + var(--pb))}
 .ticket-stage{perspective:1200px}
 .ticket{position:relative;display:grid;grid-template-columns:1fr 150px;text-decoration:none;color:var(--bone);border-radius:22px;
   background:linear-gradient(135deg,#232329 0%,#141417 55%,#1B1B1F 100%);
@@ -311,11 +311,49 @@ form button:disabled{background:var(--teal);cursor:default}
 .sp-co{font-size:15px;color:var(--ash);margin-top:7px}
 .sp-bio{font-size:15px;line-height:1.6;color:var(--ash-2);margin-top:12px;max-width:62ch}
 @media(max-width:620px){.speaker{grid-template-columns:1fr;gap:18px}.speaker .shot{width:108px;height:108px}}
+
+/* next-meetup banner: red strip above the nav, moves to the next date by itself */
+:root{--pb:46px}
+html{scroll-padding-top:var(--pb)}
+.no-pb{--pb:0px}
+.no-pb .promo{display:none}
+.promo{display:flex;align-items:stretch;height:var(--pb);background:#C8102E;color:#fff;font-family:var(--d);font-weight:600;font-size:15px;line-height:1;white-space:nowrap}
+.promo-date{display:flex;align-items:center;gap:.4em;padding:0 20px 0 max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)));background:#A00C24;font-weight:700;flex:none}
+.promo-run{flex:1 1 0;min-width:0;overflow:hidden;display:flex;align-items:center;color:#fff;text-decoration:none}
+.promo-run:hover{text-decoration:underline;text-underline-offset:4px}
+.promo-track{display:flex;flex:none;width:max-content}
+.promo-track>span{display:flex;flex:none}
+.promo-track i{font-style:normal;padding-inline:22px;position:relative}
+.promo-track i::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--sun)}
+.promo-track.go{animation:promo var(--dur,40s) linear infinite}
+.promo.hold .promo-track,.promo-run:hover .promo-track,.promo-run:focus-visible .promo-track{animation-play-state:paused}
+.promo :focus-visible{outline-color:#fff;outline-offset:-3px}
+@keyframes promo{to{transform:translateX(-50%)}}
+.promo-pause{flex:none;width:44px;border:0;padding:0;background:#C8102E;color:#fff;cursor:pointer;display:grid;place-items:center}
+.promo-pause svg{width:14px;height:14px;fill:currentColor}
+.promo-pause .pl,.promo.hold .promo-pause .pa{display:none}
+.promo.hold .promo-pause .pl{display:block}
+.promo-go{display:none}
+@media (max-width:960px){
+  .promo{font-size:14px}
+  .promo-date{padding:0 12px 0 var(--gut)}
+  .promo-pause{width:32px}
+  .promo-go{display:flex;align-items:center;flex:none;padding:0 16px;background:#fff;color:#A00C24;font-weight:700;text-decoration:none}
+  .promo-track i{padding-inline:14px}
+}
+@media (max-width:620px){.promo-date span{display:none}}
+@media (prefers-reduced-motion:reduce){.promo-pause{display:none}}
 </style>
 </head>
 <body data-nl-card>
 
 <header class="nav" id="nav">
+  <div class="promo" role="region" aria-label="Next meetup">
+    <p class="promo-date"><span>Next meetup:</span> <b data-promo-date>Thu, Jan 21</b></p>
+    <a class="promo-run" data-next-url href="https://www.eventbrite.com/e/dealmaker-orlando-the-relaunch-real-estate-investor-meetup-tickets-2004490168052"><span class="promo-track"><span><i data-promo-first>Launch night</i><i>6:30 to 9:00 PM</i><i>1021 Douglas Ave., Altamonte Springs</i><i data-promo-first>Speaker: Eliot Grime of VE Builders</i></span></span></a>
+    <button class="promo-pause" type="button" aria-label="Pause the moving text"><svg class="pa" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg><svg class="pl" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1l10 6-10 6z"/></svg></button>
+    <a class="promo-go" data-next-url href="https://www.eventbrite.com/e/dealmaker-orlando-the-relaunch-real-estate-investor-meetup-tickets-2004490168052">Tickets</a>
+  </div>
   <div class="wrap nav-in">
     <a class="nav-logo" href="#top" aria-label="Dealmaker Orlando, home"><img src="" data-logo alt="Dealmaker Orlando"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
@@ -608,18 +646,36 @@ nl.addEventListener('click',function(e){if(e.target.tagName==='A'){nl.classList.
 (function(){
 var items=[].slice.call(document.querySelectorAll('.season li[data-date]')),now=Date.now(),next=null;
 items.forEach(function(li,i){var end=new Date(li.getAttribute('data-date')).getTime();if(end<now)li.classList.add('past');else if(!next)next={li:li,i:i,end:end};});
-if(!next)return;
+if(!next){document.documentElement.classList.add('no-pb');return;}
 var start=next.end-2.5*3600e3,d=new Date(start);
 var days=Math.floor((start-now)/864e5),same=new Date().toDateString()===d.toDateString();
 var cd=document.querySelector('[data-countdown]');
 if(cd)cd.textContent=start<=now?'Happening now':days<=0?(same?'Tonight':'Tomorrow'):days===1?'In 1 day':days+' days out';
+var pd=document.querySelector('[data-promo-date]');
+if(pd)pd.textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'America/New_York'});
 if(next.i>0){
+document.querySelectorAll('[data-promo-first]').forEach(function(x){x.remove();});
 var url=next.li.querySelector('a').href;
 document.querySelectorAll('[data-next-url]').forEach(function(a){a.href=url;});
 var lab=document.querySelector('[data-next-label]');if(lab)lab.textContent='Next meetup';
 var dt=document.querySelector('[data-next-date]');
 if(dt)dt.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'America/New_York'});
 }
+})();
+
+/* next-meetup banner: repeat the text until it fills the strip, then run it at a steady speed */
+(function(){
+var bar=document.querySelector('.promo');if(!bar||reduce)return;
+var tr=bar.querySelector('.promo-track'),one=tr.firstElementChild,btn=bar.querySelector('.promo-pause'),last=0;
+function fill(){
+var w=one.offsetWidth;if(!w||(w===last&&tr.offsetWidth/2>=bar.offsetWidth))return;last=w;
+while(tr.children.length>1)tr.lastChild.remove();
+var n=Math.ceil(bar.offsetWidth/w)*2;
+for(var i=1;i<n;i++){var c=one.cloneNode(true);c.setAttribute('aria-hidden','true');tr.appendChild(c);}
+tr.style.setProperty('--dur',(w*n/2/55)+'s');tr.classList.add('go');
+}
+fill();addEventListener('resize',fill);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fill);
+btn.addEventListener('click',function(){var h=bar.classList.toggle('hold');btn.setAttribute('aria-label',h?'Play the moving text':'Pause the moving text');});
 })();
 
 /* 3D tilt: ticket and membership card follow the pointer */
