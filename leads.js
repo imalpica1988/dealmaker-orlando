@@ -6,7 +6,7 @@
 "use strict";
 var ENDPOINT="https://api.hsforms.com/submissions/v3/integration/submit/246447276/0a3feaeb-881a-49ad-a1ee-7e5f35ad0753";
 var CONTACT="Dealmakerorlandoreia@gmail.com";
-/* dmo_sub = "1" once subscribed (also opens the latest issue on the home page); dmo_nl_closed = when the card was closed */
+/* dmo_sub = "1" once subscribed (also opens the latest issue on the home page); subscribers get the small button instead of the open card */
 
 function send(values,opts){
   opts=opts||{};
@@ -48,7 +48,7 @@ function bind(form){
       if(form.dataset.hs==="newsletter"||form.dataset.hs==="join"){
         put("dmo_sub","1");
         var s=document.getElementById("nlpop"), home=document.getElementById("dmo-issue");
-        if(s&&(home||!s.contains(form))) s.remove();
+        if(s&&(home||!s.contains(form))) s.classList.add("min");
         document.dispatchEvent(new Event("dmo:subscribed"));
       }
       if(form.dataset.hs==="newsletter") say(form,"You're on the list for the weekly brief.");
@@ -57,9 +57,9 @@ function bind(form){
 }
 document.querySelectorAll("form[data-hs]").forEach(bind);
 
-/* Small newsletter card, once the visitor has read a third of the page. Closing it hides it for 14 days. */
+/* Newsletter card, open on every page load. Closing it leaves a "Newsletter" button that reopens it.
+   data-nl-card="button" on <body> starts it as the button, for pages that already lead with a form. */
 function popup(){
-  if(subscribed()||Date.now()-Number(get("dmo_nl_closed")||0)<14*864e5) return;
   var css=document.createElement("style");
   css.textContent="#nlpop{position:fixed;right:20px;bottom:20px;z-index:60;width:min(380px,calc(100% - 24px));background:#1B1B1F;color:#F4F1EC;border:1px solid rgba(244,241,236,.2);border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6);font-family:Inter,system-ui,sans-serif}"+
   "#nlpop h2{font:700 20px/1.25 Poppins,system-ui,sans-serif;letter-spacing:-.01em;margin:0;padding-right:36px;color:#F4F1EC}"+
@@ -69,26 +69,25 @@ function popup(){
   "#nlpop form button{min-height:48px;padding:0 20px;font-size:15px}"+
   "#nlpop .x{position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;background:none;border:0;color:#A6A6AF;font-size:24px;line-height:1;cursor:pointer}"+
   "#nlpop .x:hover{color:#F4F1EC}#nlpop .tiny{font-size:12px}"+
-  "@media(max-width:620px){#nlpop{right:12px;bottom:12px;padding:16px 16px 12px}#nlpop h2{font-size:18px}}";
-  function show(){
-    if(subscribed()||document.getElementById("nlpop")) return;
-    document.head.appendChild(css);
-    var d=document.createElement("aside");d.id="nlpop";d.setAttribute("aria-label","Newsletter sign-up");
-    d.innerHTML='<button type="button" class="x" aria-label="Close">&times;</button>'+
-      '<h2>Get the Dealmaker Orlando newsletter</h2>'+
-      '<p>The Weekly Brief: Orlando prices, rates, law changes and local deals. Free every week, five-minute read.</p>'+
-      '<form data-hs="newsletter"><input type="hidden" name="dmo_source" value="Website newsletter card">'+
-      '<input type="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required>'+
-      '<button type="submit">Subscribe free</button></form>'+
-      '<p class="tiny">Unsubscribe anytime. Meeting sponsors and business members receive our contact list.</p>';
-    d.querySelector(".x").addEventListener("click",function(){put("dmo_nl_closed",String(Date.now()));d.remove();});
-    document.body.appendChild(d);bind(d.querySelector("form"));
-  }
-  function check(){
-    var max=document.documentElement.scrollHeight-innerHeight;
-    if(max>0&&scrollY/max>.33){removeEventListener("scroll",check);show();}
-  }
-  addEventListener("scroll",check,{passive:true});
+  "#nlpop .open{display:none}"+
+  "#nlpop.min{width:auto;padding:0;background:none;border:0;border-radius:999px;box-shadow:none}#nlpop.min>*{display:none}"+
+  "#nlpop.min .open{display:block;min-height:50px;padding:0 24px;border:0;border-radius:999px;background:#F13E00;color:#fff;font:600 16px Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.55)}"+
+  "#nlpop.min .open:hover{background:#FF5A1F}body{padding-bottom:84px}"+
+  "@media(max-width:620px){#nlpop:not(.min){right:12px;bottom:12px;padding:16px 16px 12px}#nlpop.min{right:12px;bottom:12px}#nlpop h2{font-size:18px}}";
+  document.head.appendChild(css);
+  var d=document.createElement("aside");d.id="nlpop";d.setAttribute("aria-label","Newsletter sign-up");
+  d.innerHTML='<button type="button" class="x" aria-label="Close">&times;</button><button type="button" class="open">Newsletter</button>'+
+    '<h2>Get the Dealmaker Orlando newsletter</h2>'+
+    '<p>The Weekly Brief: Orlando prices, rates, law changes and local deals. Free every week, five-minute read.</p>'+
+    '<form data-hs="newsletter"><input type="hidden" name="dmo_source" value="Website newsletter card">'+
+    '<input type="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required>'+
+    '<button type="submit">Subscribe free</button></form>'+
+    '<p class="tiny">Unsubscribe anytime. Meeting sponsors and business members receive our contact list.</p>';
+  if(subscribed()||document.body.dataset.nlCard==="button") d.classList.add("min");
+  d.querySelector(".x").addEventListener("click",function(){d.classList.add("min");d.querySelector(".open").focus();});
+  d.querySelector(".open").addEventListener("click",function(){d.classList.remove("min");
+    var f=d.querySelector("input[type=email]");(f.disabled?d.querySelector(".x"):f).focus();});
+  document.body.appendChild(d);bind(d.querySelector("form"));
 }
 if(document.body.hasAttribute("data-nl-card")) popup();
 
