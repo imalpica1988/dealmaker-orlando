@@ -47,7 +47,7 @@ button:disabled{opacity:.75;cursor:default}
 footer{border-top:1px solid var(--line);padding:34px 0;text-align:center}
 footer .tag{font-family:'Poppins';font-size:13px;color:var(--sun);font-weight:500;margin-top:8px}
 footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
-@media(max-width:620px){form{grid-template-columns:1fr}nav a{margin-left:0;margin-right:18px}header .wrap{justify-content:center}}
+@media(max-width:620px){form{grid-template-columns:1fr}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0}nav a{margin-left:0;margin-right:18px}header .wrap{justify-content:center}}
 
 .listings{display:grid;gap:14px;padding:0 0 clamp(30px,5vw,50px)}
 .listings-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:4px}
@@ -78,7 +78,7 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
 .offer .buy{display:inline-block;background:var(--ember);color:#fff;border-radius:999px;padding:14px 28px;margin-top:18px;font-family:'Poppins';font-size:15px;font-weight:600;text-decoration:none}
 </style>
 </head>
-<body>
+<body data-nl-card>
 
 <div class="rule"><i style="background:#F9C21B"></i><i style="background:#F5921E"></i><i style="background:#F13E00"></i><i style="background:#8B5A2B"></i><i style="background:#12994A"></i><i style="background:#0E8AD8"></i></div>
 
@@ -146,7 +146,7 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
     <p class="sub">Business membership is regularly <b style="color:var(--bone)">$300 a year</b> and includes your listing in the directory. The directory opens with the chapter in January, and founding listings go to the businesses in the room first.</p>
     <p class="sub">Want to talk first? Tell us who you are and we'll reach out with the details before it goes live. Nothing to pay now.</p>
 
-    <form id="vendorform">
+    <form id="vendorform" data-hs="business" data-ok="You're on the list ✓" data-consent="I agree to let Dealmaker Orlando store and use my details to contact me about the business directory.">
       <input type="hidden" name="dmo_source" value="Business directory — business member interest">
       <input type="text" name="firstname" placeholder="First name" aria-label="First name" required>
       <input type="text" name="lastname" placeholder="Last name" aria-label="Last name" required>
@@ -182,32 +182,7 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
 </div></footer>
 
 <script async defer src="//js-na2.hs-scripts.com/246447276.js"></script>
-<script>
-(function(){
-  var PORTAL="246447276", FORM="0a3feaeb-881a-49ad-a1ee-7e5f35ad0753";
-  var ENDPOINT="https://api.hsforms.com/submissions/v3/integration/submit/"+PORTAL+"/"+FORM;
-  var f=document.getElementById('vendorform'); if(!f) return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var btn=f.querySelector('button'), fields=[];
-    f.querySelectorAll('input[name],select[name]').forEach(function(el){
-      if(el.value) fields.push({objectTypeId:"0-1",name:el.name,value:el.value});
-    });
-    btn.disabled=true; btn.textContent="Sending…";
-    var body={fields:fields,context:{hutk:(document.cookie.match(/hubspotutk=([^;]+)/)||[])[1],pageUri:location.href,pageName:document.title},
-      legalConsentOptions:{consent:{consentToProcess:true,
-        text:"I agree to let Dealmaker Orlando store and use my details to contact me about the business directory.",
-        communications:[{value:true,subscriptionTypeId:999,text:"I agree to receive Dealmaker Orlando emails."}]}}};
-    function done(){
-      btn.textContent="You're on the list ✓";
-      f.querySelectorAll('input,select').forEach(function(el){el.disabled=true;});
-    }
-    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
-      .then(done).catch(done);
-    setTimeout(function(){ if(btn.textContent.indexOf("Sending")===0) done(); },6000);
-  });
-})();
-</script>
+<script src="leads.js"></script>
 <script>
 /* Founding business price: goes back to $300 by itself after February 21, 2027 (Orlando time) */
 (function(){var now=Date.now(),ended=now>=Date.parse('2027-02-22T00:00:00-05:00'),launched=now>=Date.parse('2027-01-21T18:30:00-05:00');

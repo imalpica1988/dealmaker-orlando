@@ -106,8 +106,7 @@
 
   <div class="cols">
     <div class="main">
-      <!-- SET action= to your Formspree endpoint. Netlify: add netlify + netlify-honeypot attrs instead. -->
-      <form id="deal-form" method="POST" action="" enctype="multipart/form-data">
+      <form id="deal-form">
 
         <fieldset>
           <legend class="lg"><b>01</b> <span>The property</span></legend>
@@ -167,15 +166,13 @@
             <div class="check"><input id="c4" name="attest_figures" type="checkbox" required value="yes"><label for="c4">Every figure above is my own good-faith estimate, and I accept that it publishes in my name.</label></div>
             <div class="check"><input id="c5" name="attest_expiry" type="checkbox" required value="yes"><label for="c5">I understand this listing comes off the board after <strong>10 days</strong>, sold or not, and that I can repost it if it is still available.</label></div>
           </div>
-          <div class="upload">
-            <label for="s-file">Upload the executed contract (private, never published)</label>
-            <input id="s-file" name="contract" type="file" accept=".pdf,.jpg,.jpeg,.png" required>
-          </div>
+          <p class="hint" style="margin-top:26px">After you submit, you email us the signed contract. It stays private and is never published.</p>
           <div style="margin-top:26px"><button class="btn btn-go btn-full" type="submit" id="go">Submit for review</button></div>
-          <p class="terms">By submitting you agree to the board terms. Dealmaker Orlando is not a broker, is not a party to your transaction, and gives no legal, tax or investment advice.</p>
+          <div id="err" role="alert" style="color:var(--ember-2);margin-top:14px"></div>
+          <p class="terms">By submitting you agree to the board terms and to get our emails, which you can unsubscribe from anytime. Meeting sponsors and business members receive our contact list, but not your property address. Dealmaker Orlando is not a broker, is not a party to your transaction, and gives no legal, tax or investment advice.</p>
         </fieldset>
       </form>
-      <div id="done" hidden class="ok">Got it. We will read it today and email you either way. If it is approved it goes on the board with your name on it.</div>
+      <div id="done" hidden class="ok"><strong>We have your details. One step left: send the signed contract.</strong><br>Nothing goes on the board without it. Attach it to an email to Dealmakerorlandoreia@gmail.com and we will review the deal and reply either way.<br><a class="btn btn-go" id="mailit" style="margin-top:18px" href="mailto:Dealmakerorlandoreia@gmail.com">Email the contract</a></div>
     </div>
 
     <aside class="rail">
@@ -210,21 +207,38 @@
   </div>
 </main>
 
+<script async defer src="//js-na2.hs-scripts.com/246447276.js"></script>
+<script src="leads.js"></script>
 <script>
 (function(){
   "use strict";
-  var form = document.getElementById("deal-form");
-  var go = document.getElementById("go");
-  var done = document.getElementById("done");
+  var form = document.getElementById("deal-form"), go = document.getElementById("go");
+  var done = document.getElementById("done"), err = document.getElementById("err");
   form.addEventListener("submit", function(e){
-    if (!form.getAttribute("action")){
-      e.preventDefault();
-      if (!form.reportValidity()) return;
+    e.preventDefault();
+    function v(n){ return String(form.elements[n].value || "").trim(); }
+    var name = v("your_name").split(/\s+/), first = name.shift();
+    var facts = [v("area") + ", " + v("county"), v("beds") + " bed/bath", v("sqft"), v("year"), v("occupancy"),
+      "ask " + v("ask"), "ARV " + v("arv"), "repairs " + v("repairs"), v("close_by") && "close " + v("close_by")].filter(Boolean).join(" | ");
+    go.disabled = true; go.textContent = "Sending…"; err.textContent = "";
+    DMOLeads.send({
+      firstname: first, lastname: name.join(" "), email: v("your_email"), phone: v("your_phone"), company: v("company"),
+      dmo_investor_type: "Wholesaling",
+      dmo_source: "Deals board: posted a deal | " + facts + " | " + v("note")
+    }, {
+      pageName: "Deal submission: " + v("address_private"),
+      consent: "I agree to the deals board terms and to receive Dealmaker Orlando emails."
+    }).then(function(){
+      document.getElementById("mailit").href = "mailto:" + DMOLeads.contact +
+        "?subject=" + encodeURIComponent("Contract for " + v("address_private")) +
+        "&body=" + encodeURIComponent("My signed contract is attached.\n\n" + v("address_private") + "\n" +
+          facts.split(" | ").join("\n") + "\n\n" + v("note") + "\n\n" + v("your_name") + "\n" + v("your_phone"));
       form.hidden = true; done.hidden = false;
       done.scrollIntoView({behavior:"smooth", block:"center"});
-      return;
-    }
-    go.disabled = true; go.textContent = "Sending…";
+    }, function(){
+      go.disabled = false; go.textContent = "Submit for review";
+      err.textContent = DMOLeads.failText();
+    });
   });
 })();
 </script>

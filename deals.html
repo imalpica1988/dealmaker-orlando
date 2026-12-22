@@ -57,6 +57,23 @@
   h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lede{font-size:clamp(17px,2vw,19px);line-height:1.65;color:var(--ash);margin:20px 0 0;max-width:620px}
 
+  .buyers{margin-top:clamp(28px,4vw,40px);border:1px solid rgba(249,194,27,.35);background:var(--ink-2);border-radius:22px;padding:clamp(22px,3.4vw,38px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:24px clamp(28px,4vw,56px)}
+  .buyers h2{font-family:var(--d);font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0}
+  .buyers p{font-size:15.5px;color:var(--ash);margin:12px 0 0}
+  .bform{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .bform .field{margin:0}.bform .full{grid-column:1/-1}
+  .pick{border:0;padding:0;margin:0;min-width:0}
+  .pick legend{font-family:var(--d);font-weight:500;font-size:13px;color:var(--ash);padding:0;margin-bottom:8px}
+  .pick div{display:flex;flex-wrap:wrap;gap:8px}
+  .pick label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer}
+  .pick input{width:17px;height:17px;accent-color:var(--ember);margin:0}
+  .buyers .field label,.dlg .field label{font-size:13px;letter-spacing:0;text-transform:none;color:var(--ash)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .consent{font-size:13px!important;line-height:1.6!important;color:var(--ash)!important;margin:14px 0 0!important}
+  dialog{max-height:calc(100dvh - 24px);overflow:auto}
+  @media(max-width:860px){.buyers{grid-template-columns:1fr}}
+  @media(max-width:480px){.bform{grid-template-columns:1fr}}
+
   .rules{margin-top:clamp(32px,5vw,48px);border:1px solid var(--line);background:var(--ink-2);border-radius:22px;display:flex;flex-wrap:wrap;overflow:hidden}
   .rules > div{flex:1 1 280px;padding:26px 30px;border-bottom:1px solid var(--line)}
   @media(min-width:920px){.rules > div{border-bottom:0;border-right:1px solid var(--line)}.rules > div:last-child{border-right:0}}
@@ -139,6 +156,7 @@
       <a href="index.html#events">2027 season</a>
       <a href="index.html#join">Membership</a>
       <a href="index.html#education">Education</a>
+      <a href="index.html#newsletter">Newsletter</a>
       <a href="deals.html" aria-current="page">Deals</a>
       <a href="business-directory.html">Business directory</a>
       <a class="btn btn-go btn-sm" href="index.html#connect">Get tickets</a>
@@ -151,6 +169,26 @@
     <p class="kicker">Off-market only</p>
     <h1>The <em>deals board</em></h1>
     <p class="lede">Contracts for assignment across the seven counties. Posted by investors, read by investors. Below market, or it does not go up.</p>
+
+    <section class="buyers" id="buyers" aria-labelledby="buyers-title">
+      <div>
+        <h2 id="buyers-title">Get the next deal that fits what you buy</h2>
+        <p>Tell us where you buy and how you pay. When a deal comes in that matches, you hear from us by email.</p>
+        <p>Free, and it includes our Weekly Brief on Orlando prices, rates and law changes.</p>
+      </div>
+      <form class="bform" id="buyer-form">
+        <div class="field"><label for="b-first">First name</label><input id="b-first" type="text" required autocomplete="given-name"></div>
+        <div class="field"><label for="b-last">Last name</label><input id="b-last" type="text" required autocomplete="family-name"></div>
+        <div class="field"><label for="b-email">Email</label><input id="b-email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="b-phone">Phone (optional)</label><input id="b-phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="b-buy">How you buy</label><select id="b-buy"><option>Cash</option><option>Hard money</option><option>Conventional / DSCR</option><option>Creative / subject-to</option><option>Still lining up funds</option></select></div>
+        <div class="field"><label for="b-max">Most you would pay</label><select id="b-max"><option>Any price</option><option>Up to $150K</option><option>Up to $250K</option><option>Up to $350K</option><option>Up to $500K</option><option>Over $500K</option></select></div>
+        <fieldset class="pick full"><legend>Counties you buy in (leave blank for all seven)</legend><div><label><input type="checkbox" value="Seminole">Seminole</label><label><input type="checkbox" value="Orange">Orange</label><label><input type="checkbox" value="Osceola">Osceola</label><label><input type="checkbox" value="Polk">Polk</label><label><input type="checkbox" value="Lake">Lake</label><label><input type="checkbox" value="Brevard">Brevard</label><label><input type="checkbox" value="Volusia">Volusia</label></div></fieldset>
+        <div class="full"><button class="btn btn-go btn-full" type="submit">Send me deals</button>
+        <p class="consent">By sending this you agree to get deal alerts and our newsletter by email. Meeting sponsors and business members receive our contact list. Unsubscribe anytime.</p>
+        <div class="out" role="status"></div></div>
+      </form>
+    </section>
 
     <section class="rules" aria-label="Board rules">
       <div>
@@ -194,21 +232,19 @@
 
 <dialog id="gate" aria-labelledby="gate-title">
   <form class="dlg" id="gate-form" method="dialog">
-    <p class="kicker">Address not public</p>
-    <h2 id="gate-title">Get the address and the seller's terms</h2>
-    <p id="gate-deal"></p>
-    <p>We keep addresses off the public page so deals do not get scraped or circumvented. Tell us who you are and it comes straight back.</p>
-    <div class="field"><label for="g-name">Your name</label><input id="g-name" name="name" type="text" required autocomplete="name"></div>
-    <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" required autocomplete="email"></div>
-    <div class="field"><label for="g-buy">How you buy</label>
-      <select id="g-buy" name="funding">
-        <option>Cash</option><option>Hard money</option><option>Conventional / DSCR</option>
-        <option>Creative / subject-to</option><option>Still lining up funds</option>
-      </select>
+    <h2 id="gate-title" style="margin-top:0">Interested in this deal?</h2>
+    <p id="gate-deal" style="color:var(--bone);font-weight:600"></p>
+    <p>Leave your contact details and we will email you the address and the terms. We also pass your details to the investor who posted it.</p>
+    <div class="two">
+      <div class="field"><label for="g-first">First name</label><input id="g-first" type="text" required autocomplete="given-name"></div>
+      <div class="field"><label for="g-last">Last name</label><input id="g-last" type="text" required autocomplete="family-name"></div>
     </div>
-    <input type="hidden" name="deal_id" id="g-id">
-    <input type="hidden" name="_subject" value="Deals board: address request">
+    <div class="field"><label for="g-email">Email</label><input id="g-email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="g-phone">Phone</label><input id="g-phone" type="tel" required autocomplete="tel"></div>
+    <div class="field"><label for="g-buy">How you buy</label><select id="g-buy"><option>Cash</option><option>Hard money</option><option>Conventional / DSCR</option><option>Creative / subject-to</option><option>Still lining up funds</option></select></div>
     <div style="margin-top:20px"><button class="btn btn-go btn-full" type="submit" id="g-submit">Send me the address</button></div>
+    <div class="out" role="status"></div>
+    <p class="consent">By sending this you agree that we and the poster may call, text or email you about this deal, and that you get our deal alerts and newsletter by email. Meeting sponsors and business members receive our contact list. Unsubscribe anytime.</p>
     <div class="dlg-foot">
       <span>Members see every address without asking. <a href="index.html#join">$100 a year.</a></span>
       <button type="button" class="link-btn" id="g-close">Close</button>
@@ -216,15 +252,12 @@
   </form>
 </dialog>
 
+<script async defer src="//js-na2.hs-scripts.com/246447276.js"></script>
+<script src="leads.js"></script>
+
 <script>
 (function(){
   "use strict";
-
-  /* ── SET THIS ONE LINE ──────────────────────────────────────────────
-     Your form endpoint. Formspree: "https://formspree.io/f/xxxxxxxx".
-     Leave it "" while testing and the form confirms on screen instead. */
-  var FORM_ENDPOINT = "";
-  /* ───────────────────────────────────────────────────────────────── */
 
   /* A deal runs for 10 days from the date it was posted, then drops off the board. */
   var DEAL_DAYS = 10;
@@ -323,8 +356,8 @@
     b.className = "btn btn-full " + (gone ? "btn-line" : "btn-go");
     if (gone){ b.disabled = true; b.textContent = "Assigned"; }
     else {
-      b.textContent = "Get the address";
-      b.setAttribute("aria-label", "Get the address for " + d.title + " in " + d.area);
+      b.textContent = "I'm interested";
+      b.setAttribute("aria-label", "I'm interested in " + d.title + " in " + d.area);
       b.addEventListener("click", function(){ openGate(d); });
     }
     el.querySelector(".card-cta").appendChild(b);
@@ -352,7 +385,8 @@
           '<span class="empty-p">First deals go up as they come in. If you are assigning a contract ' +
           'anywhere in the seven counties, put it in front of the room. Free, and about four ' +
           'minutes.</span>' +
-          '<a class="btn btn-go empty-cta" href="deals-submit.html">Post a deal</a>'
+          '<a class="btn btn-go empty-cta" href="deals-submit.html">Post a deal</a>' +
+          '<span class="empty-p" style="margin-top:18px">Looking to buy? <a href="#buyers">Get told when a deal comes in</a>.</span>'
         : term
           ? 'Nothing matches &ldquo;' + esc(term) + '&rdquo;. Try a different city, or clear the search.'
           : 'Nothing live in ' + esc(county) + ' right now. Try another county, or ' +
@@ -391,14 +425,26 @@
     });
   }
 
-  var lastFocus = null;
+  var lastFocus = null, current = null;
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function out(form, text, bad){
+    var p = document.createElement("p");
+    p.className = "msg" + (bad ? " bad" : "");
+    p.textContent = text;
+    var box = form.querySelector(".out");
+    box.textContent = ""; box.appendChild(p);
+  }
+  var gateForm = document.getElementById("gate-form"), gateBtn = document.getElementById("g-submit");
+
   function openGate(d){
     lastFocus = document.activeElement;
-    document.getElementById("g-id").value = d.id;
+    current = d;
+    gateForm.querySelector(".out").textContent = "";
+    gateBtn.disabled = false; gateBtn.textContent = "Send me the address";
     document.getElementById("gate-deal").textContent =
-      d.title + " — " + d.area + ", " + d.county + " County (" + d.id + ")";
+      d.title + ", " + d.area + ", " + d.county + " County (" + d.id + ")";
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
-    document.getElementById("g-name").focus();
+    document.getElementById("g-first").focus();
   }
   function closeGate(){
     if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
@@ -406,28 +452,50 @@
   }
   document.getElementById("g-close").addEventListener("click", closeGate);
 
-  document.getElementById("gate-form").addEventListener("submit", function(e){
+  gateForm.addEventListener("submit", function(e){
     e.preventDefault();
-    var form = e.target;
-    if (!form.reportValidity()) return;
-    var btn = document.getElementById("g-submit");
+    var d = current;
+    if (!d) return;
+    gateBtn.disabled = true; gateBtn.textContent = "Sending…";
+    DMOLeads.send({
+      firstname: val("g-first"), lastname: val("g-last"), email: val("g-email"), phone: val("g-phone"),
+      dmo_investor_type: "Deal buyer: " + val("g-buy"),
+      dmo_source: "Deals board: interested in " + d.id + " | " + d.title + " | " + d.area + ", " + d.county
+    }, {
+      pageName: "Interested in deal " + d.id + ": " + d.title + ", " + d.area,
+      consent: "I agree that Dealmaker Orlando and the poster may contact me about this deal, and to receive deal alerts and the newsletter."
+    }).then(function(){
+      if (current !== d) return;
+      gateBtn.textContent = "Sent";
+      out(gateForm, "Got it. We will email you the address and the terms.");
+    }, function(){
+      if (current !== d) return;
+      gateBtn.disabled = false; gateBtn.textContent = "Send me the address";
+      out(gateForm, DMOLeads.failText(), true);
+    });
+  });
+
+  var buyerForm = document.getElementById("buyer-form");
+  buyerForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var btn = buyerForm.querySelector("button");
+    var where = Array.prototype.map.call(buyerForm.querySelectorAll(".pick input:checked"), function(c){ return c.value; });
     btn.disabled = true; btn.textContent = "Sending…";
-
-    function done(){
-      form.querySelector(".dlg-foot").insertAdjacentHTML("beforebegin",
-        '<p class="msg">Sent. The address is on its way to your inbox, and the poster has your details.</p>');
-      btn.textContent = "Sent";
-      window.setTimeout(closeGate, 2600);
-    }
-    if (!FORM_ENDPOINT){ done(); return; }
-
-    fetch(FORM_ENDPOINT, { method:"POST", headers:{ "Accept":"application/json" }, body:new FormData(form) })
-      .then(done)
-      .catch(function(){
-        btn.disabled = false; btn.textContent = "Send me the address";
-        form.querySelector(".dlg-foot").insertAdjacentHTML("beforebegin",
-          '<p class="msg bad">That did not send. Email 444businessconsulting@gmail.com and we will get it to you.</p>');
-      });
+    DMOLeads.send({
+      firstname: val("b-first"), lastname: val("b-last"), email: val("b-email"), phone: val("b-phone"),
+      dmo_investor_type: "Deal buyer: " + val("b-buy"),
+      dmo_source: "Deals board: buyer list | " + (where.length ? where.join(", ") : "All counties") + " | " + val("b-max")
+    }, {
+      pageName: "Deals board buyer list",
+      consent: "I agree to receive deal alerts and the newsletter from Dealmaker Orlando."
+    }).then(function(){
+      btn.textContent = "You're on the buyer list";
+      buyerForm.querySelectorAll("input,select").forEach(function(el){ el.disabled = true; });
+      out(buyerForm, "Got it. You will hear from us when a deal fits.");
+    }, function(){
+      btn.disabled = false; btn.textContent = "Send me deals";
+      out(buyerForm, DMOLeads.failText(), true);
+    });
   });
 
   fetch("deals.json", { cache:"no-store" })
