@@ -75,8 +75,8 @@ function popup(){
     document.head.appendChild(css);
     var d=document.createElement("aside");d.id="nlpop";d.setAttribute("aria-label","Newsletter sign-up");
     d.innerHTML='<button type="button" class="x" aria-label="Close">&times;</button>'+
-      '<h2>Get the numbers before you make the offer</h2>'+
-      '<p>Orlando prices, rates, law changes and local deals. Free every week, five minutes.</p>'+
+      '<h2>Get the Dealmaker Orlando newsletter</h2>'+
+      '<p>The Weekly Brief: Orlando prices, rates, law changes and local deals. Free every week, five-minute read.</p>'+
       '<form data-hs="newsletter"><input type="hidden" name="dmo_source" value="Website newsletter card">'+
       '<input type="email" name="email" placeholder="you@email.com" aria-label="Email address" autocomplete="email" required>'+
       '<button type="submit">Subscribe free</button></form>'+
