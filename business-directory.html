@@ -7,111 +7,47 @@
 <title>Business Directory — Dealmaker Orlando</title>
 <meta name="description" content="A directory of the lenders, title companies, contractors and service providers who work with Central Florida real estate investors. Coming soon.">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--ember:#F13E00;--sun:#F9C21B;--lagoon:#0E8AD8;--teal:#1AA37A;--ink:#0A0A0B;--ink-2:#121214;--ink-3:#1B1B1F;--bone:#F4F1EC;--ash:#9A9AA3;--line:rgba(255,255,255,.09)}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--ink);color:var(--bone);font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--sun)}
-.rule{display:flex;height:4px}
-.rule i{flex:1}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
-.mark{font-family:'Poppins';font-size:21px;font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--bone)}
-.mark span{color:var(--ember);letter-spacing:.14em}
-nav a{font-family:'Poppins';font-size:14px;font-weight:500;color:var(--ash);text-decoration:none;margin-left:22px}
-nav a:hover{color:var(--bone)}
-.glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 0%,rgba(241,62,0,.17),transparent 70%);pointer-events:none}
-.hero{position:relative;padding:clamp(60px,9vw,110px) 0 clamp(40px,6vw,70px);text-align:center;overflow:hidden}
-.eyebrow{font-family:'Poppins';font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--sun)}
-h1{font-family:'Poppins';font-size:clamp(34px,6vw,62px);line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:16px 0 0}
-h1 em{font-style:normal;color:var(--ember)}
-.lead{font-size:clamp(16px,2vw,19px);line-height:1.65;color:var(--ash);max-width:62ch;margin:20px auto 0}
-.pill{display:inline-block;border:1px solid var(--line);color:var(--ash);font-family:'Poppins';font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:7px 16px;border-radius:999px;margin-top:26px}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;padding:clamp(30px,5vw,50px) 0}
-.cat{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
-.cat b{display:block;font-family:'Poppins';font-size:16px;font-weight:600;color:var(--bone)}
-.cat p{font-size:14px;line-height:1.55;color:var(--ash);margin-top:6px}
-.bar{height:3px;border-radius:14px 14px 0 0;margin:-22px -24px 18px}
-.panel{background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,4vw,44px);margin-bottom:clamp(40px,6vw,70px)}
-.panel h2{font-family:'Poppins';font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-weight:700;letter-spacing:-.02em}
-.panel p.sub{font-size:16px;line-height:1.65;color:var(--ash);margin-top:12px;max-width:60ch}
-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;max-width:720px}
-input,select{width:100%;background:var(--ink-3);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--bone);font-family:'Inter';font-size:15px}
-input::placeholder{color:#6B6B74}
-input:focus,select:focus{outline:none;border-color:var(--ember)}
-.full{grid-column:1/-1}
-button{grid-column:1/-1;justify-self:start;background:var(--ember);color:#fff;border:0;border-radius:999px;padding:15px 32px;font-family:'Poppins';font-size:15px;font-weight:600;cursor:pointer}
-button:disabled{opacity:.75;cursor:default}
-.note{font-size:12px;color:#6B6B74;margin-top:14px}
-footer{border-top:1px solid var(--line);padding:34px 0;text-align:center}
-footer .tag{font-family:'Poppins';font-size:13px;color:var(--sun);font-weight:500;margin-top:8px}
-footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
-@media(max-width:620px){form{grid-template-columns:1fr}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 0}nav a{margin-left:0;margin-right:18px}header .wrap{justify-content:center}}
-
-.listings{display:grid;gap:14px;padding:0 0 clamp(30px,5vw,50px)}
-.listings-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:4px}
-.listings-head h2{font-family:'Poppins';font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-.02em}
-.listings-head span{font-size:14px;color:var(--ash)}
-.listing{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:24px 26px;display:grid;grid-template-columns:4px 172px 1fr auto;gap:0 24px;align-items:start}
-.listing .logo{display:flex;align-items:center;justify-content:center;background:var(--ink-3);border:1px solid var(--line);border-radius:12px;padding:18px 16px;min-height:92px}
-.listing .logo img{width:100%;height:auto;display:block}
-.listing h3 a{color:var(--bone);text-decoration:none}
-.listing h3 a:hover{color:var(--sun)}
-.listing .key{background:var(--lagoon);border-radius:4px;align-self:stretch;min-height:56px}
-.listing .cat-label{font-family:'Poppins';font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--lagoon)}
-.listing h3{font-family:'Poppins';font-size:19px;font-weight:700;color:var(--bone);letter-spacing:-.01em;margin-top:7px}
-.listing p{font-size:15px;line-height:1.6;color:var(--ash);margin-top:8px;max-width:58ch}
-.listing .contact{font-size:13.5px;line-height:1.7;color:#6B6B74;margin-top:11px}
-.listing .contact a{color:var(--sun);text-decoration:none}
-.listing .contact a:hover{text-decoration:underline}
-.badge{display:inline-block;background:rgba(249,194,27,.1);border:1px solid rgba(249,194,27,.32);color:var(--sun);font-family:'Poppins';font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px;white-space:nowrap}
-@media(max-width:780px){.listing{grid-template-columns:4px 1fr}.listing .logo{grid-column:2;max-width:200px;margin-bottom:18px}.listing .who{grid-column:2}.listing .badge{grid-column:2;justify-self:start;margin-top:16px}}
-[hidden]{display:none!important}
-.offer{border:1px solid rgba(249,194,27,.32);background:rgba(249,194,27,.06);border-radius:14px;padding:22px 24px;margin-top:22px;max-width:720px}
-.offer .tag{font-family:'Poppins';font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
-.offer .was-now{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-family:'Poppins'}
-.offer s{font-size:26px;font-weight:600;color:var(--ash)}
-.offer strong{font-size:clamp(46px,7vw,64px);line-height:1;font-weight:800;letter-spacing:-.04em}
-.offer .was-now span{font-size:16px;color:var(--ash)}
-.offer p{font-size:15px;line-height:1.6;color:var(--ash);margin-top:12px}
-.offer .buy{display:inline-block;background:var(--ember);color:#fff;border-radius:999px;padding:14px 28px;margin-top:18px;font-family:'Poppins';font-size:15px;font-weight:600;text-decoration:none}
-</style>
+<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body data-nl-card>
 
-<div class="rule"><i style="background:#F9C21B"></i><i style="background:#F5921E"></i><i style="background:#F13E00"></i><i style="background:#8B5A2B"></i><i style="background:#12994A"></i><i style="background:#0E8AD8"></i></div>
-
-<header><div class="wrap">
-  <a class="mark" href="/">DEALMAKER <span>ORLANDO</span></a>
-  <nav>
-    <a href="/#next">Meetups</a><a href="/#join">Membership</a><a href="/#events">Calendar</a><a href="/#newsletter">Newsletter</a><a href="/#contact">Contact</a>
-  </nav>
-</div></header>
-
-<section class="hero">
-  <div class="glow"></div>
-  <div class="wrap" style="position:relative">
-    <div class="eyebrow">Business directory</div>
-    <h1>The people who get your<br>deals <em>across the line</em>.</h1>
-    <p class="lead">A directory of the lenders, title companies, contractors, insurance agents and property managers who actually work with Central Florida investors — vetted by the room, not by an ad budget.</p>
-    <span class="pill offer-on">Opens January 21 &middot; business membership <s>$300</s> <b style="color:var(--sun)">$200/year</b> the first month</span>
-    <span class="pill offer-off" hidden>Business membership $300/year</span>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="index.html" aria-label="Dealmaker Orlando, home"><img src="logo.webp" width="600" height="215" alt="Dealmaker Orlando"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <nav class="nav-links" id="navlinks" aria-label="Main"><a href="index.html#next">Launch night</a><a href="index.html#events">2027 dates</a><a href="index.html#join">Membership</a><a href="index.html#newsletter">Newsletter</a><a href="index.html#education">Education</a><a href="deals.html">Deals</a><a href="business-directory.html" aria-current="page">Directory</a><a class="only-menu" href="index.html#next">Get tickets</a></nav>
+    <a class="btn btn-go" href="index.html#next">Get tickets</a>
   </div>
-</section>
+</header>
 
-<div class="wrap">
+<main>
+<section class="ph ph-dir"><div class="wrap">
+  <div>
+    <h1>The people who get your deals across the line</h1>
+    <p>A directory of the lenders, title companies, contractors, insurance agents and property managers who actually work with Central Florida investors, vetted by the room and not by an ad budget.</p>
+    <span class="pill offer-on">Opens January 21. Business membership <s>$300</s> <b>$200/year</b> the first month</span>
+    <span class="pill offer-off" hidden>Business membership $300/year</span>
+    <div class="cta"><a class="btn btn-ink2" href="#business">List your business</a></div>
+  </div>
+  <img src="img/crew.webp" width="1092" height="325" alt="">
+</div></section>
+
+<section class="spaces"><div class="wrap">
+  <h2>Who you will find here</h2>
   <div class="cats">
     <div class="cat"><div class="bar" style="background:#F13E00"></div><b>Private &amp; hard money</b><p>Lenders who close on investor timelines, with terms stated up front.</p></div>
     <div class="cat"><div class="bar" style="background:#F9C21B"></div><b>Title &amp; closing</b><p>Title companies that understand assignments, double closes and creative structures.</p></div>
     <div class="cat"><div class="bar" style="background:#1AA37A"></div><b>Contractors &amp; trades</b><p>GCs, roofers, HVAC and turnkey crews who show up and finish.</p></div>
-    <div class="cat"><div class="bar" style="background:#0E8AD8"></div><b>Insurance</b><p>Builder's risk, vacant property, landlord policies — Florida-specific.</p></div>
+    <div class="cat"><div class="bar" style="background:#0E8AD8"></div><b>Insurance</b><p>Builder's risk, vacant property and landlord policies written for Florida.</p></div>
     <div class="cat"><div class="bar" style="background:#8B5A2B"></div><b>Property management</b><p>Managers running single-family and small multifamily across the five counties.</p></div>
     <div class="cat"><div class="bar" style="background:#F5921E"></div><b>Agents &amp; wholesalers</b><p>People bringing real inventory, not recycled listings.</p></div>
   </div>
 
 
-  <div class="listings">
+</div></section>
+
+  <section class="listings wrap">
     <div class="listings-head">
       <h2>Founding listings</h2>
       <span>The first businesses in the room.</span>
@@ -133,18 +69,23 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
       </div>
       <span class="badge">Launch night sponsor</span>
     </div>
-  </div>
+  </section>
 
-  <div class="panel" id="business">
+  <section class="biz" id="business"><div class="wrap">
+   <div>
     <h2>Become a business member</h2>
     <div class="offer offer-on">
       <div class="tag">First-month discount &middot; save $100</div>
       <div class="was-now"><s aria-label="Regular price $300">$300</s><strong>$200</strong><span>for the year</span></div>
       <p>Join by February 21 to get this price. After that it is $300 a year.<span class="offer-buy"> Eventbrite adds its fee and sales tax at checkout.</span></p>
-      <a class="buy offer-buy" href="https://www.eventbrite.com/e/dealmaker-orlando-the-relaunch-real-estate-investor-meetup-tickets-2004490168052">Join for $200 on Eventbrite</a>
+      <a class="btn btn-go buy offer-buy" href="https://www.eventbrite.com/e/dealmaker-orlando-the-relaunch-real-estate-investor-meetup-tickets-2004490168052">Join for $200 on Eventbrite</a>
     </div>
-    <p class="sub">Business membership is regularly <b style="color:var(--bone)">$300 a year</b> and includes your listing in the directory. The directory opens with the chapter in January, and founding listings go to the businesses in the room first.</p>
-    <p class="sub">Want to talk first? Tell us who you are and we'll reach out with the details before it goes live. Nothing to pay now.</p>
+    <p class="sub">Business membership is regularly <b>$300 a year</b> and includes your listing in the directory. The directory opens with the chapter in January, and founding listings go to the businesses in the room first.</p>
+   </div>
+   <div class="bizform">
+    <img class="mascot" src="img/mascot.webp" width="938" height="764" alt="" loading="lazy">
+    <h3>Want to talk first?</h3>
+    <p>Tell us who you are and we'll reach out with the details before it goes live. Nothing to pay now.</p>
 
     <form id="vendorform" data-hs="business" data-ok="You're on the list ✓" data-consent="I agree to let Dealmaker Orlando store and use my details to contact me about the business directory.">
       <input type="hidden" name="dmo_source" value="Business directory — business member interest">
@@ -166,20 +107,24 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
       </select>
       <button type="submit">Put me on the list</button>
     </form>
-    <p class="note">We never sell your information. Meeting sponsors and business members receive our contact list. Being listed is not an endorsement — members do their own diligence.</p>
-  </div>
-</div>
+    <p class="note-s">We never sell your information. Meeting sponsors and business members receive our contact list. Being listed is not an endorsement; members do their own diligence.</p>
+   </div>
+  </div></section>
+</main>
 
-<footer><div class="wrap">
-  <a class="mark" href="/">DEALMAKER <span>ORLANDO</span></a>
-  <div class="tag">Your network is your net worth.</div>
-  <div class="meta">
-    Third Thursday &middot; 6:30&ndash;9:00 PM &middot; Sihle Insurance Group<br>
-    1021 Douglas Ave., Altamonte Springs, FL 32714
+<footer class="foot pf">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="logo.webp" width="600" height="215" alt="Dealmaker Orlando" loading="lazy">
+        <p>Your network is your net worth.</p>
+        <p>Third Thursday, 6:30 to 9:00 PM<br>Sihle Insurance Group<br>1021 Douglas Ave., Altamonte Springs, FL 32714</p>
+      </div>
+      <div><h3>Explore</h3><ul><li><a href="index.html#next">Launch night</a></li><li><a href="index.html#events">2027 dates</a></li><li><a href="index.html#join">Membership</a></li><li><a href="index.html#newsletter">Newsletter</a></li></ul></div>
+      <div><h3>Do business</h3><ul><li><a href="deals.html">Deals board</a></li><li><a href="deals-submit.html">Post a deal</a></li><li><a href="business-directory.html">Business directory</a></li><li><a href="https://www.facebook.com/groups/958944548921769" target="_blank" rel="noopener">Facebook group</a></li></ul></div>
+    </div>
   </div>
-  <div class="meta"><a href="/">dealmakerorlando.com</a></div>
-  <div class="meta"><a href="https://www.facebook.com/groups/958944548921769" target="_blank" rel="noopener">Facebook group</a></div>
-</div></footer>
+</footer>
 
 <script async defer src="//js-na2.hs-scripts.com/246447276.js"></script>
 <script src="leads.js?v=5"></script>
@@ -189,6 +134,12 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
 function hide(s){document.querySelectorAll(s).forEach(function(e){e.hidden=true})}
 if(ended){hide('.offer-on');document.querySelectorAll('.offer-off').forEach(function(e){e.hidden=false})}
 if(launched)hide('.offer-buy');})();
+</script>
+<script>
+(function(){var t=document.querySelector('.nav-toggle'),l=document.getElementById('navlinks');
+function set(o){l.classList.toggle('open',o);t.setAttribute('aria-expanded',o);t.textContent=o?'Close':'Menu';}
+t.addEventListener('click',function(){set(!l.classList.contains('open'));});
+l.addEventListener('click',function(e){if(e.target.tagName==='A')set(false);});})();
 </script>
 </body>
 </html>
