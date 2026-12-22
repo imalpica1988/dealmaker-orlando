@@ -63,8 +63,8 @@ document.querySelectorAll("form[data-hs]").forEach(bind);
    data-nl-card="button" on <body> starts it as the button, for pages that already lead with a form. */
 function popup(){
   var css=document.createElement("style");
-  css.textContent="#nlpop{position:fixed;right:20px;bottom:20px;z-index:60;width:min(380px,calc(100% - 24px));background:#1B1B1F;color:#F4F1EC;border:1px solid rgba(244,241,236,.2);border-radius:20px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.6);font-family:Inter,system-ui,sans-serif}"+
-  "#nlpop h2{font:700 20px/1.25 Poppins,system-ui,sans-serif;letter-spacing:-.01em;margin:0;padding-right:36px;color:#F4F1EC}"+
+  css.textContent="#nlpop{position:fixed;right:20px;bottom:20px;z-index:60;width:min(340px,calc(100% - 24px));background:#1B1B1F;color:#F4F1EC;border:1px solid rgba(244,241,236,.2);border-radius:20px;padding:18px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.6);font-family:Inter,system-ui,sans-serif}"+
+  "#nlpop h2{font:700 18px/1.25 Poppins,system-ui,sans-serif;letter-spacing:-.01em;margin:0;padding-right:36px;color:#F4F1EC}"+
   "#nlpop p{font-size:14px;line-height:1.5;color:#A6A6AF;margin:8px 0 0}"+
   "#nlpop form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0 0;max-width:none}"+
   "#nlpop form input[type=email],#nlpop form button{grid-column:1/-1;justify-self:stretch}"+
@@ -77,7 +77,7 @@ function popup(){
   "#nlpop.min .open{display:block;min-height:50px;padding:0 24px;border:0;border-radius:999px;background:#F13E00;color:#fff;font:600 16px Poppins,system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.55)}"+
   "#nlpop.min .open:hover{background:#FF5A1F}body{padding-bottom:84px}"+
   "@media(max-width:620px){#nlpop:not(.min){right:12px;bottom:12px;padding:16px 16px 12px}#nlpop.min{right:12px;bottom:12px}#nlpop h2{font-size:18px}}"+
-  "@media(max-width:620px) and (max-height:760px){#nlpop h2+p{display:none}}";
+  "@media(max-width:620px){#nlpop h2+p{display:none}#nlpop form{margin-top:10px}#nlpop form input,#nlpop form button{height:44px;min-height:44px}#nlpop .tiny{margin-top:6px;font-size:11px;line-height:1.35}}";
   document.head.appendChild(css);
   var d=document.createElement("aside");d.id="nlpop";d.setAttribute("aria-label","Newsletter sign-up");
   d.innerHTML='<button type="button" class="x" aria-label="Close">&times;</button><button type="button" class="open">Newsletter</button>'+
