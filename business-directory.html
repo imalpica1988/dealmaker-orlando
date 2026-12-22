@@ -67,6 +67,15 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
 .listing .contact a:hover{text-decoration:underline}
 .badge{display:inline-block;background:rgba(249,194,27,.1);border:1px solid rgba(249,194,27,.32);color:var(--sun);font-family:'Poppins';font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px;white-space:nowrap}
 @media(max-width:780px){.listing{grid-template-columns:4px 1fr}.listing .logo{grid-column:2;max-width:200px;margin-bottom:18px}.listing .who{grid-column:2}.listing .badge{grid-column:2;justify-self:start;margin-top:16px}}
+[hidden]{display:none!important}
+.offer{border:1px solid rgba(249,194,27,.32);background:rgba(249,194,27,.06);border-radius:14px;padding:22px 24px;margin-top:22px;max-width:720px}
+.offer .tag{font-family:'Poppins';font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sun)}
+.offer .was-now{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-family:'Poppins'}
+.offer s{font-size:26px;font-weight:600;color:var(--ash)}
+.offer strong{font-size:clamp(46px,7vw,64px);line-height:1;font-weight:800;letter-spacing:-.04em}
+.offer .was-now span{font-size:16px;color:var(--ash)}
+.offer p{font-size:15px;line-height:1.6;color:var(--ash);margin-top:12px}
+.offer .buy{display:inline-block;background:var(--ember);color:#fff;border-radius:999px;padding:14px 28px;margin-top:18px;font-family:'Poppins';font-size:15px;font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
@@ -86,7 +95,8 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
     <div class="eyebrow">Business directory</div>
     <h1>The people who get your<br>deals <em>across the line</em>.</h1>
     <p class="lead">A directory of the lenders, title companies, contractors, insurance agents and property managers who actually work with Central Florida investors — vetted by the room, not by an ad budget.</p>
-    <span class="pill">Opens January 21 &middot; business membership $300/year</span>
+    <span class="pill offer-on">Opens January 21 &middot; business membership <s>$300</s> <b style="color:var(--sun)">$200/year</b> the first month</span>
+    <span class="pill offer-off" hidden>Business membership $300/year</span>
   </div>
 </section>
 
@@ -125,10 +135,16 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
     </div>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="business">
     <h2>Become a business member</h2>
-    <p class="sub">Business membership is <b style="color:var(--bone)">$300 a year</b> and includes your listing in the directory. The directory opens with the chapter in January, and founding listings go to the businesses in the room first.</p>
-    <p class="sub">Tell us who you are and we'll reach out with the details before it goes live. Nothing to pay now.</p>
+    <div class="offer offer-on">
+      <div class="tag">First-month discount &middot; save $100</div>
+      <div class="was-now"><s aria-label="Regular price $300">$300</s><strong>$200</strong><span>for the year</span></div>
+      <p>Join by February 21 to get this price. After that it is $300 a year.</p>
+      <a class="buy offer-buy" href="https://www.eventbrite.com/e/dealmaker-orlando-the-relaunch-real-estate-investor-meetup-tickets-2004490168052">Join for $200 on Eventbrite</a>
+    </div>
+    <p class="sub">Business membership is regularly <b style="color:var(--bone)">$300 a year</b> and includes your listing in the directory. The directory opens with the chapter in January, and founding listings go to the businesses in the room first.</p>
+    <p class="sub">Want to talk first? Tell us who you are and we'll reach out with the details before it goes live. Nothing to pay now.</p>
 
     <form id="vendorform">
       <input type="hidden" name="dmo_source" value="Business directory — business member interest">
@@ -191,6 +207,13 @@ footer .meta{font-size:13px;line-height:1.7;color:#6B6B74;margin-top:16px}
     setTimeout(function(){ if(btn.textContent.indexOf("Sending")===0) done(); },6000);
   });
 })();
+</script>
+<script>
+/* Founding business price: goes back to $300 by itself after February 21, 2027 (Orlando time) */
+(function(){var now=Date.now(),ended=now>=Date.parse('2027-02-22T00:00:00-05:00'),launched=now>=Date.parse('2027-01-21T18:30:00-05:00');
+function hide(s){document.querySelectorAll(s).forEach(function(e){e.hidden=true})}
+if(ended){hide('.offer-on');document.querySelectorAll('.offer-off').forEach(function(e){e.hidden=false})}
+if(launched)hide('.offer-buy');})();
 </script>
 </body>
 </html>
