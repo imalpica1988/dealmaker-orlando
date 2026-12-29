@@ -56,7 +56,8 @@
             <div class="field"><label for="p-sf">Living area</label><input id="p-sf" name="sqft" type="text" placeholder="1,480 sf"></div>
             <div class="field"><label for="p-year">Year built</label><input id="p-year" name="year" type="text" placeholder="1978"></div>
             <div class="field"><label for="p-occ">Occupancy</label>
-              <select id="p-occ" name="occupancy">
+              <select id="p-occ" name="occupancy" required>
+                <option value="">Choose…</option>
                 <option>Vacant</option><option>Tenant, month to month</option>
                 <option>Tenant, on a lease</option><option>Owner occupied</option>
               </select>
