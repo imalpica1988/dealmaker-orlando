@@ -114,7 +114,7 @@
       <div class="panel">
         <p class="lbl">What happens next</p>
         <div class="steps">
-          <div class="step"><b>1</b><div><strong>You submit</strong><span>About four minutes with the contract to hand.</span></div></div>
+          <div class="step"><b>1</b><div><strong>You submit</strong><span>About four minutes. Attach the signed contract as you go.</span></div></div>
           <div class="step"><b>2</b><div><strong>We review it</strong><span>Usually the same day. We check the contract matches the property and the numbers are sane.</span></div></div>
           <div class="step"><b>3</b><div><strong>It goes live for 10 days</strong><span>Area, beds, numbers and your notes. The address stays private. The card shows a countdown.</span></div></div>
           <div class="step"><b>4</b><div><strong>Buyers request the address</strong><span>Each request reaches you with their name, email and how they buy.</span></div></div>
@@ -164,7 +164,7 @@
   var form = document.getElementById("deal-form"), go = document.getElementById("go");
   var done = document.getElementById("done"), err = document.getElementById("err");
   /* Contract upload: goes to a private Google Drive folder through an Apps Script web app. */
-  var UPLOAD_URL = "";
+  var UPLOAD_URL = "https://script.google.com/macros/s/AKfycbymouzqrGELruYcI5EH388xiaQveLXD27h1Nf1qTIl3XAZKGwtfFaI5qDl6T31o65W_/exec";
   var MAX = 10 * 1024 * 1024, file = document.getElementById("c-file"), sent = null;
   function fileProblem(){
     var f = file.files[0];
