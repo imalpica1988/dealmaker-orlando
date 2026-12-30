@@ -14,15 +14,14 @@ function setup() {
 function doGet(e) {
   var q = (e && e.parameter) || {};
   if (q.deals) return reply_({ ok: true, deals: liveDeals_() });
-  if (q.remove) return removePage_(q.remove, q.t);
   return reply_({ ok: true, service: "contract upload and deals board" });
 }
 
 function doPost(e) {
-  if (e.parameter && e.parameter.remove) return removeDeal_(e.parameter.remove, e.parameter.t);
   try {
     var d = JSON.parse(e.postData.contents);
     if (d.kind === "deal") return reply_(postDeal_(d));
+    if (d.kind === "remove") return reply_(removeDeal_(d.id, d.token));
     var bytes = Utilities.base64Decode(String(d.data || ""));
     if (!bytes.length || bytes.length > MAX_BYTES) return reply_({ ok: false, error: "size" });
     var kind = kind_(bytes);
@@ -125,7 +124,7 @@ function postDeal_(d) {
         "\nARV: $" + deal.arvLow + " to $" + deal.arvHigh + "\nRepairs: " + deal.repairs +
         "\nOccupancy: " + deal.occupancy + "\n\nPosted by: " + deal.name + "\nEmail: " + deal.email +
         "\nPhone: " + deal.phone + "\nCompany: " + deal.company + "\n\n" + deal.note +
-        "\n\nTake it down: " + ScriptApp.getService().getUrl() + "?remove=" + deal.id + "&t=" + deal.token
+        "\n\nTake it down: " + "https://dealmakerorlando.com/deal-remove.html#" + deal.id + "/" + deal.token
     });
   } catch (mailError) { console.error(mailError); }
   return { ok: true, id: deal.id };
@@ -193,35 +192,18 @@ function liveDeals_() {
   return list;
 }
 
-function removePage_(id, token) {
-  var x = findDeal_(loadDeals_(), id, token);
-  if (!x) return page_("<p>That link does not match a deal.</p>");
-  if (x.status !== "live") return page_("<p>That deal is already off the board.</p>");
-  return page_("<p>Take <b>" + html_(x.title + ", " + x.area) + "</b> off the deals board?</p>" +
-    '<form method="post" target="_top" action="' + ScriptApp.getService().getUrl() + '">' +
-    '<input type="hidden" name="remove" value="' + html_(x.id) + '"><input type="hidden" name="t" value="' + html_(x.token) + '">' +
-    '<button style="font:600 18px sans-serif;padding:14px 24px;background:#F13E00;color:#fff;border:0;border-radius:99px">Take it down</button></form>');
-}
-
+// The take-down page on the site (deal-remove.html) calls this with the private code from your email.
 function removeDeal_(id, token) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    var all = loadDeals_(), x = findDeal_(all, id, token);
-    if (!x) return page_("<p>That link does not match a deal.</p>");
-    x.status = "removed";
-    saveDeals_(all);
-    return page_("<p>Done. The deal is off the board.</p>");
+    var all = loadDeals_();
+    var x = all.filter(function (y) { return token && y.id === id && y.token === token; })[0];
+    if (!x) return { ok: false, error: "link" };
+    if (x.status === "live") { x.status = "removed"; saveDeals_(all); }
+    return { ok: true, title: x.title + ", " + x.area };
   } finally { lock.releaseLock(); }
 }
-
-function findDeal_(all, id, token) {
-  return all.filter(function (x) { return token && x.id === id && x.token === token; })[0];
-}
-function page_(inner) {
-  return HtmlService.createHtmlOutput('<div style="font:18px/1.5 sans-serif;padding:24px">' + inner + "</div>").setTitle("Deals board");
-}
-function html_(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
 function dealsFile_() {
   var p = PropertiesService.getScriptProperties(), id = p.getProperty("dealsFile");
