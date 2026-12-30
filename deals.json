@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "DMO-0146",
+    "status": "live",
+    "county": "Orange",
+    "area": "River Oaks, Orlando 32809",
+    "title": "3 / 2 block with pool, 1,609 sf",
+    "ask": 369900,
+    "arvLow": 500000,
+    "arvHigh": 525000,
+    "repairs": "Moderate",
+    "beds": "3 / 2",
+    "sqft": "1,609 sf",
+    "year": "1972",
+    "occupancy": "Tenant, month to month",
+    "note": "Block home on a 0.29-acre lot with an attached two-car garage, in-ground pool, fireplace, separate living and dining areas, and fenced backyard. Roof approximately 7 years old. Needs kitchen and bathroom updates, interior paint, flooring, lighting and hardware, pool servicing and surface restoration, pool deck repairs, cleanout, landscaping and pressure washing. Vacant at closing. Access by appointment. Asking price and estimated ARV are as provided in the source listing.",
+    "posted": "2026-12-30",
+    "contractOnFile": true
+  }
+]

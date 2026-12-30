@@ -216,13 +216,13 @@
       '</div>' +
       (sp === null ? ''
         : '<div class="spread' + (sp > 0 ? '' : ' thin') + '">' +
-            '<span class="k">Est. spread</span>' +
+            '<span class="k">' + (typeof d.repairs === "number" ? 'Est. spread' : 'Spread before repairs') + '</span>' +
             '<span class="v">' + (sp > 0 ? money(sp) : '&mdash;') + '</span>' +
           '</div>') +
       '<div class="figs">' +
         '<div><div class="fk">Asking</div><div class="fv">' + money(d.ask) + '</div></div>' +
         '<div><div class="fk">ARV range</div><div class="fv money">' + short(d.arvLow) + '&ndash;' + short(d.arvHigh) + '</div></div>' +
-        '<div><div class="fk">Est. repairs</div><div class="fv">' + money(d.repairs) + '</div></div>' +
+        '<div><div class="fk">Est. repairs</div><div class="fv">' + (typeof d.repairs === "string" && d.repairs ? esc(d.repairs) : money(d.repairs)) + '</div></div>' +
         '<div><div class="fk">Beds / baths</div><div class="fv">' + esc(d.beds) + '</div></div>' +
       '</div>' +
       '<p class="note">' + esc(d.note) + '</p>' +
