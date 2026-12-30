@@ -1,0 +1,9 @@
+name: runner check
+on: {push: {branches: [runner-check]}}
+permissions: {}
+jobs:
+  check:
+    strategy: {fail-fast: false, matrix: {os: [ubuntu-latest, ubuntu-22.04, ubuntu-24.04-arm, windows-latest]}}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 2
+    steps: [{run: echo ok}]
