@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Off-market deals board — Dealmaker Orlando</title>
-<meta name="description" content="Off-market contracts for assignment across Seminole, Orange, Osceola, Polk, Lake, Brevard and Volusia. Posted by investors, reviewed before they appear.">
+<meta name="description" content="Off-market contracts for assignment across Seminole, Orange, Osceola, Polk, Lake, Brevard and Volusia. Posted by investors, for investors.">
 <meta name="theme-color" content="#070B14">
 <meta property="og:title" content="Off-market deals board — Dealmaker Orlando">
-<meta property="og:description" content="Off-market contracts for assignment across seven counties. Every post reviewed before it appears.">
+<meta property="og:description" content="Off-market contracts for assignment across seven counties. New deals go up as soon as they are posted.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
   <section class="ph ph-deals"><div class="wrap">
     <div>
       <h1>The deals board</h1>
-      <p>Off-market contracts for assignment across the seven counties. Posted by investors, read by investors. Below market, or it does not go up.</p>
+      <p>Off-market contracts for assignment across the seven counties. Posted by investors, read by investors. Below market only.</p>
       <div class="cta"><a class="btn btn-ink2" href="#board">See the deals</a><a class="btn btn-line" href="deals-submit.html">Post a deal</a></div>
     </div>
     <img src="img/cash.webp" width="1055" height="453" alt="">
@@ -61,8 +61,8 @@
   </div>
     <section class="rules" aria-label="Board rules">
       <div>
-        <h2>Every post is reviewed, and every deal expires</h2>
-        <p>Nothing goes live automatically. If it is priced at retail, a course, a service pitch or a daisy chain, it does not appear. <strong>A deal runs for 10 days and then comes off the board</strong>, so what you are looking at is current.</p>
+        <h2>New deals go up right away, and every deal expires</h2>
+        <p>A deal shows here as soon as it is posted, with a signed contract confirmed by the poster. We do not check it first. If it is priced at retail, a course, a service pitch or a daisy chain, we take it down. <strong>A deal runs for 10 days and then comes off the board</strong>, so what you are looking at is current.</p>
       </div>
       <div>
         <h2>What qualifies</h2>
@@ -382,16 +382,32 @@
     });
   });
 
-  fetch("deals.json", { cache:"no-store" })
-    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(data){
-      deals = Array.isArray(data)
-        ? data.filter(function(d){ return d.status !== "pending" && !expired(d); })
-        : [];
-      deals.sort(function(a,b){ return String(b.posted).localeCompare(String(a.posted)); });
+  /* Two sources: deals.json (added by hand) and the deals people post themselves, which go
+     straight to the Google script behind the form. Source: deals-board.gs in the project files. */
+  var BOARD_URL = "https://script.google.com/macros/s/AKfycbymouzqrGELruYcI5EH388xiaQveLXD27h1Nf1qTIl3XAZKGwtfFaI5qDl6T31o65W_/exec?deals=1";
+  function load(url, ms){
+    var ctl = new AbortController(), t = setTimeout(function(){ ctl.abort(); }, ms);
+    return fetch(url, { cache:"no-store", signal:ctl.signal })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ clearTimeout(t); return j; }, function(e){ clearTimeout(t); throw e; });
+  }
+  function add(list){
+    if (!Array.isArray(list)) throw new Error("bad list");
+    list.forEach(function(d){
+      if (d.status === "pending" || expired(d) || deals.some(function(x){ return x.id === d.id; })) return;
+      deals.push(d);
+    });
+    if (deals.length){ buildFilters(); render(); }
+    return true;
+  }
+  Promise.all([
+    load("deals.json", 15000).then(add).catch(function(){ return false; }),
+    load(BOARD_URL, 15000).then(function(j){ return add(j.deals); }).catch(function(){ return false; })
+  ]).then(function(ok){
+      if (deals.length) return;
+      if (!ok[0] || !ok[1]) throw new Error("load");
       buildFilters(); render();
-    })
-    .catch(function(){
+    }).catch(function(){
       countEl.textContent = "";
       board.innerHTML = '<p class="empty">The board could not load just now. Refresh, or email ' +
         '<a href="mailto:444businessconsulting@gmail.com">444businessconsulting@gmail.com</a>.</p>';
